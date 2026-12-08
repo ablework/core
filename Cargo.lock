@@ -2545,7 +2545,7 @@ dependencies = [
 name = "posture"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "domain",
  "graph",
  "ring",
@@ -3133,7 +3133,7 @@ name = "secret"
 version = "0.1.0"
 dependencies = [
  "aho-corasick",
- "base64 0.22.1",
+ "base64 0.23.1",
  "graph",
  "oxc_ast",
  "oxc_ast_visit",
@@ -3951,7 +3951,7 @@ checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
 name = "unpack"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "graph",
  "ring",
  "schema",
