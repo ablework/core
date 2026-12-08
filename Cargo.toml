@@ -40,7 +40,7 @@ unveil = { path = "crates/unveil" }
 vault = { path = "crates/vault" }
 
 aho-corasick = "1.1"
-base64 = "0.22"
+base64 = "0.23"
 hickory-resolver = { version = "0.26", default-features = false, features = ["system-config", "tokio"] }
 indexmap = "2.14.2"
 oxc_allocator = "0.158.0"
