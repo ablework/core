@@ -1,0 +1,6 @@
+id: ts/no-non-null-assertion
+language: TypeScript
+severity: error
+message: Avoid non-null assertions (`!`). Handle `null` and `undefined` explicitly.
+rule:
+  kind: non_null_expression

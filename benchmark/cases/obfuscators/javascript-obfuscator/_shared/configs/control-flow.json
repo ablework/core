@@ -1,0 +1,7 @@
+{
+  "compact": false,
+  "controlFlowFlattening": true,
+  "controlFlowFlatteningThreshold": 0.75,
+  "target": "node",
+  "seed": 42
+}

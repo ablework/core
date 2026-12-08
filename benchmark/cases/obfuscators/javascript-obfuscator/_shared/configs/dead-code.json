@@ -1,0 +1,7 @@
+{
+  "compact": false,
+  "deadCodeInjection": true,
+  "deadCodeInjectionThreshold": 0.4,
+  "target": "node",
+  "seed": 42
+}

@@ -1,0 +1,138 @@
+syntax = "proto3";
+
+package ablework.vault.v1;
+
+// Per-target sandboxed virtual filesystem service.
+//
+// Each sandbox isolates all files, snapshots, and derived artifacts for one
+// analysis target (for example, a website).
+service VaultService {
+  rpc CreateSandbox(CreateSandboxRequest) returns (SandboxInfo);
+  rpc GetSandbox(GetSandboxRequest) returns (SandboxInfo);
+  rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesResponse);
+  rpc DeleteSandbox(DeleteSandboxRequest) returns (DeleteSandboxResponse);
+
+  rpc GetSnapshot(GetSnapshotRequest) returns (Snapshot);
+  rpc ListHistory(ListHistoryRequest) returns (ListHistoryResponse);
+
+  rpc ReadFile(ReadFileRequest) returns (ReadFileResponse);
+  rpc ReadBlob(ReadBlobRequest) returns (ReadBlobResponse);
+  rpc CommitSnapshot(CommitSnapshotRequest) returns (Snapshot);
+}
+
+message Limits {
+  uint64 max_file_bytes = 1;
+  uint64 max_files = 2;
+}
+
+message SandboxInfo {
+  string name = 1;
+  optional string target = 2;
+  optional uint64 head = 3;
+  Limits limits = 4;
+}
+
+message CreateSandboxRequest {
+  string name = 1;
+  optional string target = 2;
+  optional Limits limits = 3;
+  bool if_not_exists = 4;
+}
+
+message GetSandboxRequest {
+  string name = 1;
+}
+
+message ListSandboxesRequest {}
+
+message ListSandboxesResponse {
+  repeated string names = 1;
+}
+
+message DeleteSandboxRequest {
+  string name = 1;
+}
+
+message DeleteSandboxResponse {}
+
+enum FileKind {
+  FILE_KIND_UNSPECIFIED = 0;
+  FILE_KIND_SOURCE = 1;
+  FILE_KIND_DEOBFUSCATED = 2;
+  FILE_KIND_RECOVERED = 3;
+  FILE_KIND_REPORT = 4;
+}
+
+message Derivation {
+  string source = 1;
+  string digest = 2;
+  string pipeline = 3;
+}
+
+message FileEntry {
+  string path = 1;
+  string digest = 2;
+  uint64 size = 3;
+  FileKind kind = 4;
+  optional string origin = 5;
+  optional Derivation derived_from = 6;
+}
+
+message Snapshot {
+  uint64 id = 1;
+  optional uint64 parent = 2;
+  optional string message = 3;
+  repeated FileEntry files = 4;
+}
+
+message GetSnapshotRequest {
+  string sandbox = 1;
+  optional uint64 snapshot_id = 2;
+}
+
+message ListHistoryRequest {
+  string sandbox = 1;
+}
+
+message ListHistoryResponse {
+  repeated uint64 snapshot_ids = 1;
+}
+
+message ReadFileRequest {
+  string sandbox = 1;
+  string path = 2;
+  optional uint64 snapshot_id = 3;
+}
+
+message ReadFileResponse {
+  FileEntry entry = 1;
+  bytes content = 2;
+}
+
+message ReadBlobRequest {
+  string sandbox = 1;
+  string digest = 2;
+}
+
+message ReadBlobResponse {
+  string digest = 1;
+  bytes content = 2;
+}
+
+message FilePut {
+  optional string path = 1;
+  optional string source_url = 2;
+  bytes content = 3;
+  FileKind kind = 4;
+  optional string origin = 5;
+  optional Derivation derived_from = 6;
+}
+
+message CommitSnapshotRequest {
+  string sandbox = 1;
+  optional uint64 expected_head = 2;
+  bool check_head = 3;
+  optional string message = 4;
+  repeated FilePut puts = 5;
+  repeated string removes = 6;
+}

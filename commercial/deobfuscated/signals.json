@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "input": "cv0.js",
+  "bytes": 706112,
+  "signals": [
+    {
+      "id": "runtime.web_worker",
+      "kind": "runtime",
+      "name": "Web Worker",
+      "confidence": "high",
+      "high_yield": true,
+      "detail": "dedicated worker global scope marker",
+      "evidence": [
+        {
+          "detail": "found \"new Worker(\"",
+          "start": 66347,
+          "end": 66358
+        },
+        {
+          "detail": "found \"self.onmessage\"",
+          "start": 555067,
+          "end": 555081
+        },
+        {
+          "detail": "found \"self.postMessage(\"",
+          "start": 555289,
+          "end": 555306
+        },
+        {
+          "detail": "found \"postMessage(\"",
+          "start": 555294,
+          "end": 555306
+        }
+      ]
+    },
+    {
+      "id": "library.sentry",
+      "kind": "library",
+      "name": "Sentry",
+      "confidence": "high",
+      "high_yield": true,
+      "detail": "Sentry SDK package, DSN, or injected debug-id marker",
+      "evidence": [
+        {
+          "detail": "found \"_sentryDebugIds\"",
+          "start": 226,
+          "end": 241
+        }
+      ]
+    },
+    {
+      "id": "obfuscator.json_encoding",
+      "kind": "obfuscator",
+      "name": "JSON encoding",
+      "confidence": "medium",
+      "high_yield": true,
+      "detail": "JSON.parse/stringify string decoder",
+      "evidence": [
+        {
+          "detail": "found \"JSON.stringify(\"",
+          "start": 21092,
+          "end": 21107
+        }
+      ]
+    },
+    {
+      "id": "obfuscator.mba_expressions",
+      "kind": "obfuscator",
+      "name": "mixed boolean-arithmetic",
+      "confidence": "medium",
+      "high_yield": true,
+      "detail": "dense bitwise + arithmetic MBA expression",
+      "evidence": [
+        {
+          "detail": "MBA expression",
+          "start": 748,
+          "end": 765
+        }
+      ]
+    },
+    {
+      "id": "obfuscator.string_array",
+      "kind": "obfuscator",
+      "name": "string array",
+      "confidence": "medium",
+      "high_yield": true,
+      "detail": "string-array obfuscation table",
+      "evidence": [
+        {
+          "detail": "array declaration with five or more string literals",
+          "start": 252006,
+          "end": 279482
+        }
+      ]
+    },
+    {
+      "id": "security.prototype_pollution",
+      "kind": "security",
+      "name": "prototype pollution",
+      "confidence": "medium",
+      "high_yield": true,
+      "detail": "prototype mutation surface",
+      "evidence": [
+        {
+          "detail": "found \"__proto__\"",
+          "start": 227503,
+          "end": 227512
+        }
+      ]
+    },
+    {
+      "id": "runtime.browser",
+      "kind": "runtime",
+      "name": "Browser",
+      "confidence": "high",
+      "high_yield": false,
+      "detail": "browser DOM or Web Storage API marker",
+      "evidence": [
+        {
+          "detail": "found \"window.\"",
+          "start": 75503,
+          "end": 75510
+        },
+        {
+          "detail": "found \"document.\"",
+          "start": 99993,
+          "end": 100002
+        },
+        {
+          "detail": "found \"requestAnimationFrame(\"",
+          "start": 205627,
+          "end": 205649
+        },
+        {
+          "detail": "found \"navigator.\"",
+          "start": 676392,
+          "end": 676402
+        }
+      ]
+    },
+    {
+      "id": "obfuscator.base64_decoder",
+      "kind": "obfuscator",
+      "name": "base64 decoder",
+      "confidence": "low",
+      "high_yield": false,
+      "detail": "base64 or char-code string decoder",
+      "evidence": [
+        {
+          "detail": "found \"atob(\"",
+          "start": 17152,
+          "end": 17157
+        },
+        {
+          "detail": "found \"String.fromCharCode\"",
+          "start": 20700,
+          "end": 20719
+        }
+      ]
+    },
+    {
+      "id": "obfuscator.rotation",
+      "kind": "obfuscator",
+      "name": "string array rotation",
+      "confidence": "medium",
+      "high_yield": false,
+      "detail": "rotating string-array decoder",
+      "evidence": [
+        {
+          "detail": "found \".push(\"",
+          "start": 467,
+          "end": 473
+        }
+      ]
+    },
+    {
+      "id": "security.postmessage",
+      "kind": "security",
+      "name": "postMessage",
+      "confidence": "low",
+      "high_yield": false,
+      "detail": "cross-document messaging",
+      "evidence": [
+        {
+          "detail": "found \"onmessage\"",
+          "start": 250904,
+          "end": 250913
+        },
+        {
+          "detail": "found \"postMessage(\"",
+          "start": 555294,
+          "end": 555306
+        }
+      ]
+    }
+  ]
+}

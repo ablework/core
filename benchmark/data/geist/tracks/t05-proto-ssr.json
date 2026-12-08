@@ -1,0 +1,28 @@
+{
+  "track": "T05 Prototype Pollution & SSR State Leaks",
+  "cases": [
+    { "id": "t05-v-bracket-assign", "path": "p.js", "kind": "vulnerable", "expectRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "import express from 'express'; const app = express(); app.post('/cfg', (req, res) => { const o = {}; o[req.body.k] = req.body.v; res.end(); });" },
+    { "id": "t05-v-object-assign", "path": "p.js", "kind": "vulnerable", "expectRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "import express from 'express'; const app = express(); app.post('/cfg', (req, res) => { const cfg = {}; Object.assign(cfg, req.body); res.end(); });" },
+    { "id": "t05-v-recursive-forin", "path": "p.js", "kind": "vulnerable", "expectRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "function merge(dst, src) { for (const k in src) { dst[k] = src[k]; } return dst; }" },
+    { "id": "t05-v-ssr-shared-let", "path": "ssr.js", "kind": "vulnerable", "expectRules": ["geist/ssr-state-leak"], "cwe": "CWE-362",
+      "code": "import express from 'express'; let activeToken = ''; const app = express(); app.get('/render', (req, res) => { activeToken = req.headers.authorization; res.send('ok'); });" },
+    { "id": "t05-v-ssr-shared-user", "path": "ssr.js", "kind": "vulnerable", "expectRules": ["geist/ssr-state-leak"], "cwe": "CWE-362",
+      "code": "import express from 'express'; let currentUser = null; const app = express(); app.use((req, res, next) => { currentUser = req.query.user; next(); });" },
+
+    { "id": "t05-s-bracket-proto-guard", "path": "s.js", "kind": "safe", "forbidRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "import express from 'express'; const app = express(); app.post('/cfg', (req, res) => { const k = req.body.k; if (k === '__proto__' || k === 'constructor') return res.end(); const o = {}; o[k] = req.body.v; res.end(); });" },
+    { "id": "t05-s-forin-proto-guard", "path": "s.js", "kind": "safe", "forbidRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "function mergeSafe(dst, src) { for (const k in src) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; dst[k] = src[k]; } return dst; }" },
+    { "id": "t05-s-forin-const-obj", "path": "s.js", "kind": "safe", "forbidRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "const DEFAULTS = { a: 1, b: 2 }; function init() { const out = {}; for (const k in DEFAULTS) { out[k] = DEFAULTS[k]; } return out; }" },
+    { "id": "t05-s-assign-const", "path": "s.js", "kind": "safe", "forbidRules": ["geist/prototype-pollution"], "cwe": "CWE-1321",
+      "code": "import express from 'express'; const app = express(); app.get('/ok', (req, res) => { const o = Object.assign({}, { ok: true }); res.json(o); });" },
+    { "id": "t05-s-ssr-req-local", "path": "s.js", "kind": "safe", "forbidRules": ["geist/ssr-state-leak"], "cwe": "CWE-362",
+      "code": "import express from 'express'; const app = express(); app.get('/render', (req, res) => { let activeToken = req.headers.authorization; res.send(activeToken ? 'auth' : 'anon'); });" },
+    { "id": "t05-s-ssr-top-counter", "path": "s.js", "kind": "safe", "forbidRules": ["geist/ssr-state-leak"], "cwe": "CWE-362",
+      "code": "import express from 'express'; let requestCount = 0; const app = express(); app.get('/health', (req, res) => { requestCount = 1; res.send('ok'); });" }
+  ]
+}

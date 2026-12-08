@@ -1,0 +1,40 @@
+[package]
+name = "unveil"
+description = "Static bundle collapse, module splitting, deobfuscation, and rebuild"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+ascent = { workspace = true }
+boa_engine = { workspace = true, optional = true }
+egg = { workspace = true }
+indexmap = { workspace = true }
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_ast_visit = { workspace = true }
+oxc_codegen = { workspace = true }
+oxc_ecmascript = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_semantic = { workspace = true }
+oxc_span = { workspace = true }
+oxc_syntax = { workspace = true }
+oxc_traverse = { workspace = true }
+oxiz = { workspace = true }
+prism = { workspace = true }
+rayon = { workspace = true }
+regex = { workspace = true }
+ring = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+wasmi = { workspace = true, optional = true }
+wasmparser = { workspace = true }
+wasmprinter = { workspace = true }
+
+[features]
+default = []
+sandbox-boa = ["dep:boa_engine"]
+wasm-eval = ["dep:wasmi"]

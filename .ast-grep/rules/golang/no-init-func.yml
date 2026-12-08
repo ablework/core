@@ -1,0 +1,12 @@
+id: go/no-init-func
+language: Go
+severity: error
+ignores:
+  - "**/*_test.go"
+message: Avoid package `init()` functions in Go. Initialize dependencies explicitly in constructors or `main()`.
+rule:
+  kind: function_declaration
+  has:
+    field: name
+    kind: identifier
+    regex: ^init$

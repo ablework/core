@@ -1,0 +1,15 @@
+id: no-bare-try-catch
+language: typescript
+severity: warning
+rule:
+  any:
+    - pattern: try { $$$BODY } catch ($ERROR) { $$$CATCH }
+    - pattern: try { $$$BODY } catch { $$$CATCH }
+message: "Prefer Effect.try / Effect.tryPromise over a bare try/catch"
+note: |
+  A bare `try/catch` hides a failure from the Effect error channel. Wrap the
+  throwing call in `Effect.try({ try, catch })` or `Effect.tryPromise` so the
+  failure remains visible in the effect type.
+
+  Request parsing is the exception: invalid external input is expected control
+  flow, so keep it in one documented helper and suppress this rule there.

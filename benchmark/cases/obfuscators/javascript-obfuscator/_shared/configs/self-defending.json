@@ -1,0 +1,8 @@
+{
+  "compact": true,
+  "selfDefending": true,
+  "debugProtection": true,
+  "debugProtectionInterval": 0,
+  "target": "node",
+  "seed": 42
+}

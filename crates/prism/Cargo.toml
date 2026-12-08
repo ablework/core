@@ -1,0 +1,20 @@
+[package]
+name = "prism"
+description = "Oxc-backed JS/TS parsing, module bindings, lightweight taint, and technology/obfuscator signal fingerprinting"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_ast_visit = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_semantic = { workspace = true }
+oxc_span = { workspace = true }
+oxc_syntax = { workspace = true }
+schema = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

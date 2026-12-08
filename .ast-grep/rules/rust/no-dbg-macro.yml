@@ -1,0 +1,34 @@
+id: rust/no-dbg-macro
+language: Rust
+severity: error
+ignores:
+  - "**/tests/**"
+  - "**/*_test.rs"
+message: Avoid `dbg!(...)`. Use `tracing::debug!` for structured diagnostics.
+rule:
+  kind: macro_invocation
+  has:
+    field: macro
+    any:
+      - kind: identifier
+        regex: ^dbg$
+      - kind: scoped_identifier
+        regex: ^std::dbg$
+  not:
+    inside:
+      stopBy: end
+      any:
+        - kind: mod_item
+          follows:
+            kind: attribute_item
+            regex: "cfg\\(test\\)"
+            stopBy:
+              not:
+                kind: attribute_item
+        - kind: function_item
+          follows:
+            kind: attribute_item
+            regex: "\\btest\\b"
+            stopBy:
+              not:
+                kind: attribute_item

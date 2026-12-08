@@ -1,0 +1,69 @@
+{
+  "track": "T11 Sensitive Web Storage Leaks (CWE-922)",
+  "cases": [
+    {
+      "id": "t11-v-localstorage-token",
+      "path": "a.js",
+      "kind": "vulnerable",
+      "expectRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "const authToken = location.hash; localStorage.setItem('sessionToken', authToken);"
+    },
+    {
+      "id": "t11-v-sessionstorage-jwt",
+      "path": "a.js",
+      "kind": "vulnerable",
+      "expectRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "const tok = new URLSearchParams(location.search).get('jwt'); sessionStorage.setItem('jwtAccessToken', tok);"
+    },
+    {
+      "id": "t11-v-window-localstorage-secret",
+      "path": "a.js",
+      "kind": "vulnerable",
+      "expectRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "window.localStorage.setItem('apiSecretKey', secretVal);"
+    },
+    {
+      "id": "t11-v-localstorage-password",
+      "path": "a.js",
+      "kind": "vulnerable",
+      "expectRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "localStorage.setItem('userPassword', inputPwd);"
+    },
+    {
+      "id": "t11-s-localstorage-theme",
+      "path": "s.js",
+      "kind": "safe",
+      "forbidRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "localStorage.setItem('theme', 'dark');"
+    },
+    {
+      "id": "t11-s-sessionstorage-locale",
+      "path": "s.js",
+      "kind": "safe",
+      "forbidRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "sessionStorage.setItem('locale', 'en-US');"
+    },
+    {
+      "id": "t11-s-localstorage-sidebar",
+      "path": "s.js",
+      "kind": "safe",
+      "forbidRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "localStorage.setItem('sidebarCollapsed', 'true');"
+    },
+    {
+      "id": "t11-s-localstorage-tab",
+      "path": "s.js",
+      "kind": "safe",
+      "forbidRules": ["geist/sensitive-storage-leak"],
+      "cwe": "CWE-922",
+      "code": "localStorage.setItem('lastVisitedTab', 'overview');"
+    }
+  ]
+}

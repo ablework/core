@@ -1,0 +1,4 @@
+ruleDirs:
+  - .ast-grep/rules/typescript
+  - .ast-grep/rules/golang
+  - .ast-grep/rules/rust

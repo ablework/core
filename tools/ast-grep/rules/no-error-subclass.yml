@@ -1,0 +1,20 @@
+id: no-error-subclass
+language: typescript
+severity: warning
+rule:
+  pattern: class $NAME extends $BASE { $$$BODY }
+constraints:
+  BASE:
+    regex: ^(Error|TypeError|RangeError)$
+message: "Extend Schema.TaggedError instead of a plain Error class"
+note: |
+  `Schema.TaggedError` gives a failure a stable `_tag`, schema-encoded fields,
+  and a place in the package's error union.
+
+  // ❌ Bad
+  class ParseError extends Error {}
+
+  // ✅ Good
+  class ParseError extends Schema.TaggedError<ParseError>()("ParseError", {
+    input: Schema.String,
+  }) {}

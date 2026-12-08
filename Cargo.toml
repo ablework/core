@@ -1,0 +1,136 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/extension",
+    "crates/geist",
+    "crates/graph",
+    "crates/pathway",
+    "crates/posture",
+    "crates/prism",
+    "crates/proto",
+    "crates/schema",
+    "crates/secret",
+    "crates/services",
+    "crates/unpack",
+    "crates/unveil",
+    "crates/vault",
+    "crates/worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+authors = ["The project contributors"]
+
+[workspace.dependencies]
+ascent = "0.8"
+boa_engine = { version = "0.22.0", default-features = false }
+domain = { path = "crates/domain" }
+egg = "0.11"
+extension = { path = "crates/extension" }
+graph = { path = "crates/graph" }
+prism = { path = "crates/prism" }
+proto = { path = "crates/proto" }
+schema = { path = "crates/schema" }
+services = { path = "crates/services" }
+unveil = { path = "crates/unveil" }
+vault = { path = "crates/vault" }
+
+aho-corasick = "1.1"
+base64 = "0.22"
+hickory-resolver = { version = "0.26", default-features = false, features = ["system-config", "tokio"] }
+indexmap = "2.14.2"
+oxc_allocator = "0.158.0"
+oxc_ast = "0.158.0"
+oxc_ast_visit = "0.158.0"
+oxc_codegen = "0.158.0"
+oxc_ecmascript = { version = "0.158.0", features = ["constant_evaluation", "side_effects"] }
+oxc_parser = "0.158.0"
+oxc_semantic = { version = "0.158.0", features = ["cfg"] }
+oxc_span = "0.158.0"
+oxc_syntax = "0.158.0"
+oxc_traverse = "0.158.0"
+oxiz = { version = "0.3.4", default-features = false, features = ["std"] }
+prost = "0.14"
+protox = "0.10"
+rayon = "1.10"
+ring = "0.17"
+rusqlite = { version = "0.43", default-features = false, features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["logging", "ring", "std", "tls12"] }
+rustls-pemfile = "2.2"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json", "http2", "socks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", default-features = false, features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["logging", "ring", "tls12"] }
+tokio-stream = { version = "0.1", default-features = false, features = ["net"] }
+tonic = { version = "0.14", default-features = false, features = ["codegen", "router", "transport"] }
+tonic-prost = "0.14"
+tonic-prost-build = "0.14"
+tonic-reflection = { version = "0.14", default-features = false, features = ["server"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+wasmi = { version = "2.0.5", default-features = false, features = ["stable", "std", "validate", "auto-dispatch", "prefer-btree-collections"] }
+wasmparser = "0.263.0"
+wasmprinter = "0.263.0"
+webpki-roots = "1.0"
+x509-parser = "0.18"
+
+[profile.dev]
+# Line tables keep file:line backtraces while cutting debuginfo size, RAM, and link time ~60-70%.
+debug = "line-tables-only"
+codegen-units = 256
+
+[profile.dev.build-override]
+# Optimize proc-macros and build scripts (clap, serde, ascent, thiserror) for faster dev builds.
+opt-level = 3
+
+[profile.dev.package."*"]
+# Strip DWARF debuginfo from third-party dependencies and avoid optimizing heavy
+# optional crates like `boa_engine` / `wasmi` in debug builds.
+debug = 0
+opt-level = 0
+
+# Keep hot test-time parser/solver/e-graph crates fast at runtime.
+[profile.dev.package.oxiz-sat]
+opt-level = 2
+[profile.dev.package.oxiz-theories]
+opt-level = 2
+[profile.dev.package.oxiz-solver]
+opt-level = 2
+[profile.dev.package.egg]
+opt-level = 2
+[profile.dev.package.oxc_parser]
+opt-level = 1
+[profile.dev.package.oxc_semantic]
+opt-level = 1
+[profile.dev.package.oxc_codegen]
+opt-level = 1
+
+[profile.release]
+# 16 CGUs + thin LTO + no debuginfo gives ~95-98% of max runtime speed while
+# cutting peak LLVM RAM by >50% and release build time by 2-3x.
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+debug = 0
+strip = "symbols"
+
+[profile.release-max]
+# Optional maximum-optimization profile for high-RAM CI/distribution builds.
+inherits = "release"
+codegen-units = 1
+lto = "fat"
+
+[profile.dev-opt]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 16
+incremental = true
+strip = false

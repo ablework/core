@@ -1,0 +1,13 @@
+id: rust/no-todo-macro
+language: Rust
+severity: error
+message: Avoid `todo!()` and `unimplemented!()` in committed code. Implement the behavior or return a typed error.
+rule:
+  kind: macro_invocation
+  has:
+    field: macro
+    any:
+      - kind: identifier
+        regex: ^(todo|unimplemented)$
+      - kind: scoped_identifier
+        regex: ^std::(todo|unimplemented)$

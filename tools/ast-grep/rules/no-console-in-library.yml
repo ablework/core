@@ -1,0 +1,11 @@
+id: no-console-in-library
+language: typescript
+severity: warning
+rule:
+  pattern: console.$METHOD($$$ARGS)
+message: "Use Effect.log* instead of console.* in library code"
+note: |
+  `Effect.log*` carries annotations and integrates with Effect's logger and
+  tracing. `console.*` bypasses both and cannot be captured in tests.
+
+  The example runner is a program edge and may print directly.

@@ -1,0 +1,29 @@
+[package]
+name = "posture"
+description = "Static-first HTTP/Auth security posture auditor: CSP3 evaluator, CORS, cookies/headers, JWT/OIDC, subdomain takeover, and WAF fingerprinting"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+domain = { workspace = true }
+graph = { workspace = true }
+ring = { workspace = true }
+schema = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+print_stdout = "deny"
+print_stderr = "deny"

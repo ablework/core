@@ -1,0 +1,51 @@
+{
+  "track": "T09 Cross-File Module Flows",
+  "cases": [
+    { "id": "t09-v-cross-sqli-esm", "kind": "vulnerable", "expectRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "files": {
+        "db.js": "export async function getUser(db, id) { return db.query(`SELECT * FROM users WHERE id = ${id}`); }",
+        "routes.js": "import express from 'express'; import { getUser } from './db'; const app = express(); app.get('/u', async (req, res) => { res.json(await getUser(req.app.db, req.query.id)); });"
+      } },
+    { "id": "t09-v-cross-cmdi-esm", "kind": "vulnerable", "expectRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "files": {
+        "runner.js": "import { exec } from 'node:child_process'; export function pingHost(host) { exec('ping -c 1 ' + host); }",
+        "api.js": "import express from 'express'; import { pingHost } from './runner'; const app = express(); app.get('/p', (req, res) => { pingHost(req.query.h); res.end(); });"
+      } },
+    { "id": "t09-v-cross-path-esm", "kind": "vulnerable", "expectRules": ["geist/path-traversal"], "cwe": "CWE-22",
+      "files": {
+        "store.js": "import fs from 'node:fs'; export function readAsset(rel) { return fs.readFileSync('/srv/assets/' + rel, 'utf8'); }",
+        "api.js": "import express from 'express'; import { readAsset } from './store'; const app = express(); app.get('/a', (req, res) => { res.send(readAsset(req.query.file)); });"
+      } },
+    { "id": "t09-v-cross-domxss-esm", "kind": "vulnerable", "expectRules": ["geist/dom-xss"], "cwe": "CWE-79",
+      "files": {
+        "render.js": "export function mountBanner(html) { document.getElementById('b').innerHTML = html; }",
+        "app.js": "import { mountBanner } from './render'; const text = new URLSearchParams(location.search).get('b'); mountBanner(text);"
+      } },
+    { "id": "t09-v-cross-cjs-require", "kind": "vulnerable", "expectRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "files": {
+        "db.js": "exports.findOrder = function(db, orderId) { return db.query('SELECT * FROM orders WHERE id = ' + orderId); };",
+        "handler.js": "const express = require('express'); const { findOrder } = require('./db'); const app = express(); app.get('/o', (req, res) => res.json(findOrder(req.app.db, req.query.id)));"
+      } },
+
+    { "id": "t09-s-cross-const-arg", "kind": "safe", "forbidRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "files": {
+        "db.js": "export async function getUser(db, id) { return db.query(`SELECT * FROM users WHERE id = ${id}`); }",
+        "routes.js": "import express from 'express'; import { getUser } from './db'; const app = express(); app.get('/u', async (req, res) => { res.json(await getUser(req.app.db, 42)); });"
+      } },
+    { "id": "t09-s-cross-param-sql", "kind": "safe", "forbidRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "files": {
+        "db.js": "export async function getUserSafe(db, id) { return db.query('SELECT * FROM users WHERE id = ?', [id]); }",
+        "routes.js": "import express from 'express'; import { getUserSafe } from './db'; const app = express(); app.get('/u', async (req, res) => { res.json(await getUserSafe(req.app.db, req.query.id)); });"
+      } },
+    { "id": "t09-s-cross-sanitized-caller", "kind": "safe", "forbidRules": ["geist/dom-xss"], "cwe": "CWE-79",
+      "files": {
+        "render.js": "export function mountBanner(html) { document.getElementById('b').innerHTML = html; }",
+        "app.js": "import DOMPurify from 'dompurify'; import { mountBanner } from './render'; const text = DOMPurify.sanitize(new URLSearchParams(location.search).get('b')); mountBanner(text);"
+      } },
+    { "id": "t09-s-cross-wrong-param-idx", "kind": "safe", "forbidRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "files": {
+        "db.js": "export function run(safeLimit, filterId) { return globalDb.query(`SELECT * FROM t WHERE id = ${filterId} LIMIT ?`, [safeLimit]); }",
+        "app.js": "import express from 'express'; import { run } from './db'; const app = express(); app.get('/r', (req, res) => { res.json(run(req.query.limit, '1')); });"
+      } }
+  ]
+}

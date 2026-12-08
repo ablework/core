@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "node-tls",
+  "description": "Server-side Node/Bun TLS verification & unsafe SSL option rulepack.",
+  "runtime": "node",
+  "sources": [],
+  "sanitizers": [],
+  "rules": [
+    {
+      "id": "custom/insecure-tls-verify",
+      "title": "TLS Certificate Verification Disabled (rejectUnauthorized: false)",
+      "severity": "high",
+      "confidence": "high",
+      "cwe": "CWE-295",
+      "cweName": "Improper Certificate Validation",
+      "bugcrowdVrt": "Server Security Misconfiguration > SSL/TLS > Weak / Unverified Certificate",
+      "hackeroneWeakness": "Improper Certificate Validation",
+      "impact": "Disabling TLS certificate checks allows active Man-in-the-Middle attackers to intercept and tamper with outbound traffic.",
+      "remediation": "Remove `rejectUnauthorized: false` and supply explicit trusted CA certificates instead.",
+      "message": "TLS client options disable certificate verification (`rejectUnauthorized: false`)",
+      "when": {
+        "op": "and",
+        "clauses": [
+          {
+            "op": "or",
+            "clauses": [
+              { "op": "call", "callee": "https.request" },
+              { "op": "call", "callee": "https.get" },
+              { "op": "call", "callee": "*.connect" }
+            ]
+          },
+          {
+            "op": "arg-prop-bool",
+            "argIndex": 1,
+            "property": "rejectUnauthorized",
+            "equals": false
+          }
+        ]
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "flags rejectUnauthorized false",
+      "path": "tls.js",
+      "code": "https.request('https://internal.example', { rejectUnauthorized: false });",
+      "expect": ["custom/insecure-tls-verify"],
+      "forbid": []
+    },
+    {
+      "name": "allows verified TLS request",
+      "path": "safe_tls.js",
+      "code": "https.request('https://internal.example', { rejectUnauthorized: true });",
+      "expect": [],
+      "forbid": ["custom/insecure-tls-verify"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Starter clippy.toml for Rust projects following drktgh/rules.
+# Also add the following [lints.clippy] section to your Cargo.toml:
+#
+# [lints.clippy]
+# pedantic = { level = "warn", priority = -1 }
+# unwrap_used = "deny"
+# expect_used = "deny"
+# dbg_macro = "deny"
+# todo = "deny"
+# unimplemented = "deny"
+# print_stdout = "deny"
+# print_stderr = "deny"
+#
+# Recommended compile-speed & release profiles in Cargo.toml:
+#
+# [profile.dev]
+# debug = "line-tables-only"
+#
+# [profile.dev.build-override]
+# opt-level = 3
+#
+# [profile.release]
+# lto = "thin"
+# strip = "symbols"
+
+msrv = "1.97.0"
+allow-dbg-in-tests = true
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true

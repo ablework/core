@@ -1,0 +1,37 @@
+{
+  "schema": 2,
+  "entry": "modules/001_module_194031.js",
+  "nodes": [
+    {
+      "id": "194031",
+      "slug": "module_194031",
+      "path": "modules/001_module_194031.js"
+    }
+  ],
+  "edges": [
+    {
+      "from": "194031",
+      "to": null,
+      "specifier": "return",
+      "kind": "require",
+      "resolved": false,
+      "external": true
+    },
+    {
+      "from": "194031",
+      "to": null,
+      "specifier": "throw",
+      "kind": "require",
+      "resolved": false,
+      "external": true
+    },
+    {
+      "from": "194031",
+      "to": null,
+      "specifier": "zye88asu",
+      "kind": "require",
+      "resolved": false,
+      "external": true
+    }
+  ]
+}

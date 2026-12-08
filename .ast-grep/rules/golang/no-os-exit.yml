@@ -1,0 +1,14 @@
+id: go/no-os-exit
+language: Go
+severity: error
+ignores:
+  - "**/*_test.go"
+  - "**/main.go"
+  - "**/cmd/**"
+message: Avoid `os.Exit` outside `main()` and `cmd/` entrypoints. Return an `error` so deferred cleanups run properly.
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: selector_expression
+    regex: ^os\.Exit$

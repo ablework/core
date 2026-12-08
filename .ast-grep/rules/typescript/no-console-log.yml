@@ -1,0 +1,8 @@
+id: ts/no-console-log
+language: TypeScript
+severity: error
+message: Avoid raw `console.log` / `console.debug`. Use structured logging or explicit CLI streams (`process.stdout.write`).
+rule:
+  any:
+    - pattern: console.log($$$ARGS)
+    - pattern: console.debug($$$ARGS)

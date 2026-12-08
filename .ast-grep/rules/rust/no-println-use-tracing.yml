@@ -1,0 +1,37 @@
+id: rust/no-println-use-tracing
+language: Rust
+severity: error
+ignores:
+  - "**/tests/**"
+  - "**/*_test.rs"
+  - "**/examples/**"
+  - "**/benches/**"
+  - "**/build.rs"
+message: Avoid `println!`/`eprintln!` in production code. Use `tracing::info!` / `tracing::error!`.
+rule:
+  kind: macro_invocation
+  has:
+    field: macro
+    any:
+      - kind: identifier
+        regex: ^(println|eprintln)$
+      - kind: scoped_identifier
+        regex: ^std::(println|eprintln)$
+  not:
+    inside:
+      stopBy: end
+      any:
+        - kind: mod_item
+          follows:
+            kind: attribute_item
+            regex: "cfg\\(test\\)"
+            stopBy:
+              not:
+                kind: attribute_item
+        - kind: function_item
+          follows:
+            kind: attribute_item
+            regex: "\\btest\\b"
+            stopBy:
+              not:
+                kind: attribute_item

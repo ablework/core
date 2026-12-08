@@ -1,0 +1,28 @@
+{
+  "track": "T06 Bun Runtime",
+  "cases": [
+    { "id": "t06-v-bun-shell", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ async fetch(req) { const c = new URL(req.url).searchParams.get('c'); await Bun.$`ls ${c}`; return new Response('ok'); } });" },
+    { "id": "t06-v-bun-spawn-sh", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ async fetch(req) { const c = new URL(req.url).searchParams.get('c'); Bun.spawn(['sh', '-c', c]); return new Response('ok'); } });" },
+    { "id": "t06-v-bun-spawn-shell-opt", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ async fetch(req) { const c = new URL(req.url).searchParams.get('c'); Bun.spawn(['echo', c], { shell: true }); return new Response('ok'); } });" },
+    { "id": "t06-v-bun-sqlite", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "code": "import { Database } from 'bun:sqlite'; const db = new Database('x.sqlite'); Bun.serve({ fetch(req) { const id = new URL(req.url).searchParams.get('id'); db.exec(`SELECT * FROM u WHERE id = ${id}`); return new Response('ok'); } });" },
+    { "id": "t06-v-bun-file", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/path-traversal"], "cwe": "CWE-22",
+      "code": "Bun.serve({ async fetch(req) { const p = new URL(req.url).searchParams.get('p'); return new Response(Bun.file('/var/data/' + p)); } });" },
+    { "id": "t06-v-bun-ssrf", "path": "srv.ts", "kind": "vulnerable", "expectRules": ["geist/ssrf"], "cwe": "CWE-918",
+      "code": "Bun.serve({ async fetch(req) { const u = new URL(req.url).searchParams.get('url'); return await fetch(u); } });" },
+
+    { "id": "t06-s-bun-spawn-safe-array", "path": "safe.ts", "kind": "safe", "forbidRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ fetch(req) { const f = new URL(req.url).searchParams.get('f'); Bun.spawn(['stat', f]); return new Response('ok'); } });" },
+    { "id": "t06-s-bun-spawnsync-rg", "path": "safe.ts", "kind": "safe", "forbidRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ fetch(req) { const q = new URL(req.url).searchParams.get('q'); Bun.spawnSync(['rg', '--fixed-strings', q]); return new Response('ok'); } });" },
+    { "id": "t06-s-bun-sqlite-param", "path": "safe.ts", "kind": "safe", "forbidRules": ["geist/sql-injection"], "cwe": "CWE-89",
+      "code": "import { Database } from 'bun:sqlite'; const db = new Database('x.sqlite'); Bun.serve({ fetch(req) { const id = new URL(req.url).searchParams.get('id'); db.query('SELECT * FROM u WHERE id = ?').get(id); return new Response('ok'); } });" },
+    { "id": "t06-s-bun-file-basename", "path": "safe.ts", "kind": "safe", "forbidRules": ["geist/path-traversal"], "cwe": "CWE-22",
+      "code": "import path from 'node:path'; Bun.serve({ fetch(req) { const f = path.basename(new URL(req.url).searchParams.get('f')); return new Response(Bun.file(f)); } });" },
+    { "id": "t06-s-bun-shell-static", "path": "safe.ts", "kind": "safe", "forbidRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "Bun.serve({ async fetch() { await Bun.$`git status`; return new Response('ok'); } });" }
+  ]
+}

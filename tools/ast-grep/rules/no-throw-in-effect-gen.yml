@@ -1,0 +1,24 @@
+id: no-throw-in-effect-gen
+language: typescript
+severity: error
+rule:
+  pattern: throw $ERROR
+  inside:
+    any:
+      - pattern: Effect.gen(function* () { $$$BODY })
+      - pattern: Effect.fn($$$ARGS)($$$BODY)
+message: "Don't throw inside Effect.gen — fail with a tagged error instead"
+note: |
+  A `throw` bypasses the typed error channel and becomes a defect, so callers
+  cannot recover from it with `Effect.catchTag`. Use `Effect.fail` with a
+  `Schema.TaggedError` value.
+
+  // ❌ Bad
+  Effect.gen(function* () {
+    if (!valid) throw new Error("invalid")
+  })
+
+  // ✅ Good
+  Effect.gen(function* () {
+    if (!valid) return yield* Effect.fail(new InvalidInputError({ input }))
+  })

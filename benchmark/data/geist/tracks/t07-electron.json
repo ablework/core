@@ -1,0 +1,30 @@
+{
+  "track": "T07 Electron Security (Electronegativity)",
+  "cases": [
+    { "id": "t07-v-nodeintegration", "path": "main.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { BrowserWindow } from 'electron'; new BrowserWindow({ webPreferences: { nodeIntegration: true } });" },
+    { "id": "t07-v-contextisolation-false", "path": "main.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { BrowserWindow } from 'electron'; new BrowserWindow({ webPreferences: { contextIsolation: false } });" },
+    { "id": "t07-v-sandbox-false", "path": "main.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { BrowserWindow } from 'electron'; new BrowserWindow({ webPreferences: { sandbox: false } });" },
+    { "id": "t07-v-websecurity-false", "path": "main.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { BrowserWindow } from 'electron'; new BrowserWindow({ webPreferences: { webSecurity: false } });" },
+    { "id": "t07-v-bridge-raw-send", "path": "preload.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { contextBridge, ipcRenderer } from 'electron'; contextBridge.exposeInMainWorld('api', { send: ipcRenderer.send });" },
+    { "id": "t07-v-bridge-leak-event", "path": "preload.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { contextBridge, ipcRenderer } from 'electron'; contextBridge.exposeInMainWorld('api', { onEvt: (cb) => ipcRenderer.on('evt', cb) });" },
+    { "id": "t07-v-ipc-openexternal", "path": "main.js", "kind": "vulnerable", "expectRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { ipcMain, shell } from 'electron'; ipcMain.handle('open', async (_e, url) => { await shell.openExternal(url); });" },
+
+    { "id": "t07-s-hardened-win", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { BrowserWindow } from 'electron'; new BrowserWindow({ webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true } });" },
+    { "id": "t07-s-bridge-narrow-invoke", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { contextBridge, ipcRenderer } from 'electron'; contextBridge.exposeInMainWorld('api', { readVersion: () => ipcRenderer.invoke('get-version') });" },
+    { "id": "t07-s-bridge-wrapped-on", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { contextBridge, ipcRenderer } from 'electron'; contextBridge.exposeInMainWorld('api', { onEvt: (cb) => ipcRenderer.on('evt', (_e, val) => cb(val)) });" },
+    { "id": "t07-s-ipc-https-check", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { ipcMain, shell } from 'electron'; ipcMain.handle('open', async (_e, raw) => { const u = new URL(raw); if (u.protocol !== 'https:') return; await shell.openExternal(u.href); });" },
+    { "id": "t07-s-ipc-validator", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/electron-security"], "cwe": "CWE-94",
+      "code": "import { ipcMain, shell } from 'electron'; ipcMain.handle('open', async (_e, raw) => { await shell.openExternal(validateExternalUrl(raw)); });" }
+  ]
+}

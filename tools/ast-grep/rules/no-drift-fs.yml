@@ -1,0 +1,16 @@
+id: no-drift-fs
+language: typescript
+severity: warning
+rule:
+  any:
+    - pattern: import $$$IMPORTS from "node:fs"
+    - pattern: import $$$IMPORTS from "node:fs/promises"
+    - pattern: import $$$IMPORTS from "fs"
+    - pattern: import $$$IMPORTS from "fs/promises"
+message: "Direct node:fs access bypasses Effect's FileSystem service"
+note: |
+  Prefer the `FileSystem` service from Effect so file access can be provided,
+  replaced, and tested through a Layer.
+
+  A Node server wrapper may need direct filesystem access. Isolate it behind a
+  documented boundary and suppress this rule there.

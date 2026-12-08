@@ -1,0 +1,8 @@
+id: go/no-context-todo
+language: Go
+severity: error
+ignores:
+  - "**/*_test.go"
+message: Avoid `context.TODO()`. Accept and propagate `ctx context.Context` from the caller.
+rule:
+  pattern: context.TODO()

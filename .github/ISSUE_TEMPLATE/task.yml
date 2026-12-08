@@ -1,0 +1,20 @@
+name: Task
+description: Track an engineering, maintenance, or governance task
+title: "chore: "
+labels: ["chore"]
+type: Task
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the task and why it is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete deliverables and checks required before closing.
+    validations:
+      required: false

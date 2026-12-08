@@ -1,0 +1,604 @@
+{
+  "schema": 1,
+  "generator": "javascript-obfuscator",
+  "seed": 42,
+  "bases": [
+    "async.js",
+    "control.js",
+    "functions.js",
+    "json.js",
+    "modern.js",
+    "opaque.js",
+    "regexp.js",
+    "reverse.js",
+    "strings.js"
+  ],
+  "configs": [
+    "code-compact",
+    "combined",
+    "control-flow",
+    "dead-code",
+    "name-obfuscation",
+    "self-defending",
+    "string-base64",
+    "string-obfuscation"
+  ],
+  "entries": [
+    {
+      "file": "async-code-compact/async.proc.js",
+      "base": "async.js",
+      "config": "code-compact",
+      "bytes": 1656,
+      "sha256": "edee1f54fe427e9e330f03849c32cbac4c04417d9617734c27b2e63a70bc5b83",
+      "seed": 42
+    },
+    {
+      "file": "async-combined/async.proc.js",
+      "base": "async.js",
+      "config": "combined",
+      "bytes": 8053,
+      "sha256": "4007d35f23044eb4929cf09bf2c57361996611950367aa48725f23f24c48f73d",
+      "seed": 42
+    },
+    {
+      "file": "async-control-flow/async.proc.js",
+      "base": "async.js",
+      "config": "control-flow",
+      "bytes": 2730,
+      "sha256": "b2cdf8d2a3e1f468314cb096b5ebd92f1ffe4df6b61e3613947e3cd60f34a145",
+      "seed": 42
+    },
+    {
+      "file": "async-dead-code/async.proc.js",
+      "base": "async.js",
+      "config": "dead-code",
+      "bytes": 2106,
+      "sha256": "dc7c93d56e2c78f8feab948a46c195e673d10356821fe09bc646fbce8409190a",
+      "seed": 42
+    },
+    {
+      "file": "async-name-obfuscation/async.proc.js",
+      "base": "async.js",
+      "config": "name-obfuscation",
+      "bytes": 2107,
+      "sha256": "200a8604e20bce04817a19ce0ac2038442d53b448bc74f60439f189c5682bb41",
+      "seed": 42
+    },
+    {
+      "file": "async-self-defending/async.proc.js",
+      "base": "async.js",
+      "config": "self-defending",
+      "bytes": 3702,
+      "sha256": "5a551de5bd44243d1901daf84be2b35d211aa5645ea94dd5b385efa44d30a39e",
+      "seed": 42
+    },
+    {
+      "file": "async-string-base64/async.proc.js",
+      "base": "async.js",
+      "config": "string-base64",
+      "bytes": 3958,
+      "sha256": "0a8259feb068e23d6c940cee53e33721bdcc76b92cdc596ef3722d63b41b62d0",
+      "seed": 42
+    },
+    {
+      "file": "async-string-obfuscation/async.proc.js",
+      "base": "async.js",
+      "config": "string-obfuscation",
+      "bytes": 2176,
+      "sha256": "2ac5312da6ac9e766bb339bd1610cd8b6a6f5e8b4bb08db7d128862ecaf6e617",
+      "seed": 42
+    },
+    {
+      "file": "control-code-compact/control.proc.js",
+      "base": "control.js",
+      "config": "code-compact",
+      "bytes": 1601,
+      "sha256": "0189c363a3c670f3d812643cd9e42f15bb1630bf065482f9214c9e6c488effb4",
+      "seed": 42
+    },
+    {
+      "file": "control-combined/control.proc.js",
+      "base": "control.js",
+      "config": "combined",
+      "bytes": 6791,
+      "sha256": "8545c40d02b1e27f80d2ce65d157f0682f86bf5aaaf633700866d677c4e05c8b",
+      "seed": 42
+    },
+    {
+      "file": "control-control-flow/control.proc.js",
+      "base": "control.js",
+      "config": "control-flow",
+      "bytes": 2453,
+      "sha256": "abcf5ca934bbaab29668bddb7bae35d971ee66306d30699ff662072e2a31bde4",
+      "seed": 42
+    },
+    {
+      "file": "control-dead-code/control.proc.js",
+      "base": "control.js",
+      "config": "dead-code",
+      "bytes": 2252,
+      "sha256": "ea2fb12e9023c4565538945bd892dbe1e303c08cd73f26958429e5de3ab9eeaf",
+      "seed": 42
+    },
+    {
+      "file": "control-name-obfuscation/control.proc.js",
+      "base": "control.js",
+      "config": "name-obfuscation",
+      "bytes": 2381,
+      "sha256": "1a0c37fb9cf27e99410638a2fc02a5866231cfd5297c04d8b2ce5f43a696a626",
+      "seed": 42
+    },
+    {
+      "file": "control-self-defending/control.proc.js",
+      "base": "control.js",
+      "config": "self-defending",
+      "bytes": 3598,
+      "sha256": "6ed216bdd270c35beaa9be94a064bd74008682874b0382be6a5b8e38f4360036",
+      "seed": 42
+    },
+    {
+      "file": "control-string-base64/control.proc.js",
+      "base": "control.js",
+      "config": "string-base64",
+      "bytes": 4002,
+      "sha256": "4f5d907e7686ba5c5200150d7ee73e40a59a4c31849732d5ce9dfc73f550aa46",
+      "seed": 42
+    },
+    {
+      "file": "control-string-obfuscation/control.proc.js",
+      "base": "control.js",
+      "config": "string-obfuscation",
+      "bytes": 2186,
+      "sha256": "e2032c8fd39af11e8cf2a28a86ff6c58b85d21832fcc2a6b1a95c67657be780e",
+      "seed": 42
+    },
+    {
+      "file": "functions-code-compact/functions.proc.js",
+      "base": "functions.js",
+      "config": "code-compact",
+      "bytes": 2138,
+      "sha256": "78ca8a21282ef434c21be71e159d7527162777a8a6554d3cb60f68b33dd13e21",
+      "seed": 42
+    },
+    {
+      "file": "functions-combined/functions.proc.js",
+      "base": "functions.js",
+      "config": "combined",
+      "bytes": 9331,
+      "sha256": "76bfea0c8270ae4d2af7a9ca4032a26c5c52dc95ae8f15b8b48ec67cdeb5ef3a",
+      "seed": 42
+    },
+    {
+      "file": "functions-control-flow/functions.proc.js",
+      "base": "functions.js",
+      "config": "control-flow",
+      "bytes": 2867,
+      "sha256": "cc8d84b4bad1e2b2a72a9c20df0cceb5a827caec476f9686a744d82c22538be5",
+      "seed": 42
+    },
+    {
+      "file": "functions-dead-code/functions.proc.js",
+      "base": "functions.js",
+      "config": "dead-code",
+      "bytes": 3689,
+      "sha256": "e4fadd6d5ea6c00fccc5e61c5c2d13a1ecbefd64e759a8a64b9020dec3b8582a",
+      "seed": 42
+    },
+    {
+      "file": "functions-name-obfuscation/functions.proc.js",
+      "base": "functions.js",
+      "config": "name-obfuscation",
+      "bytes": 3006,
+      "sha256": "aad1d519a6a2a53ef03875d2a326a5766df2521e85cc589b3d7706454c65c869",
+      "seed": 42
+    },
+    {
+      "file": "functions-self-defending/functions.proc.js",
+      "base": "functions.js",
+      "config": "self-defending",
+      "bytes": 4113,
+      "sha256": "6ed4474c8f1540e2d3b88e4e6a93a14f3f1752db01401a836d3f74c99fb75e15",
+      "seed": 42
+    },
+    {
+      "file": "functions-string-base64/functions.proc.js",
+      "base": "functions.js",
+      "config": "string-base64",
+      "bytes": 4575,
+      "sha256": "edbca6a1d28b8cc6283054541a519ce5a291c1a402006f949cf82bcb70fcd11b",
+      "seed": 42
+    },
+    {
+      "file": "functions-string-obfuscation/functions.proc.js",
+      "base": "functions.js",
+      "config": "string-obfuscation",
+      "bytes": 2928,
+      "sha256": "bb1dfd13649d60201f53c9d39e3e6fb909b87738d11a0407eac9c48f456b8677",
+      "seed": 42
+    },
+    {
+      "file": "json-code-compact/json.proc.js",
+      "base": "json.js",
+      "config": "code-compact",
+      "bytes": 1499,
+      "sha256": "070c9688ca9218292bd0405d94efa1be722470185097b546dbae67cdb9aedf57",
+      "seed": 42
+    },
+    {
+      "file": "json-combined/json.proc.js",
+      "base": "json.js",
+      "config": "combined",
+      "bytes": 6688,
+      "sha256": "38679ef965c837eb1d72f546b7920161c5ec7420e3dc0bfb031fa3a338ec483e",
+      "seed": 42
+    },
+    {
+      "file": "json-control-flow/json.proc.js",
+      "base": "json.js",
+      "config": "control-flow",
+      "bytes": 1906,
+      "sha256": "83e95c8a0815ff97237ce10911dce2081cbd71214b8d70ae9aa0de4d3d4649fe",
+      "seed": 42
+    },
+    {
+      "file": "json-dead-code/json.proc.js",
+      "base": "json.js",
+      "config": "dead-code",
+      "bytes": 1906,
+      "sha256": "edc46af684e450534f4c919ab76eb0b7824c17ce4aa4d1364f295163596cbf7d",
+      "seed": 42
+    },
+    {
+      "file": "json-name-obfuscation/json.proc.js",
+      "base": "json.js",
+      "config": "name-obfuscation",
+      "bytes": 1931,
+      "sha256": "a21be8b3b64716428f9cc1d9b6499c42a54634b195d793836ce5f0bafd0c3c6d",
+      "seed": 42
+    },
+    {
+      "file": "json-self-defending/json.proc.js",
+      "base": "json.js",
+      "config": "self-defending",
+      "bytes": 3338,
+      "sha256": "9acf86d4470c1b9a5aaecc4f088905a66f5c62ab165dc0a89bd58fa8aec4de0d",
+      "seed": 42
+    },
+    {
+      "file": "json-string-base64/json.proc.js",
+      "base": "json.js",
+      "config": "string-base64",
+      "bytes": 3610,
+      "sha256": "1bb235b6e896ea7216142d6e4941660fd996485a0b89fe163cc4aaa8f922a5aa",
+      "seed": 42
+    },
+    {
+      "file": "json-string-obfuscation/json.proc.js",
+      "base": "json.js",
+      "config": "string-obfuscation",
+      "bytes": 1980,
+      "sha256": "c1a7239f428d5fdd1554090015186cd3195edc33556d50b1800d42f49f37bb11",
+      "seed": 42
+    },
+    {
+      "file": "modern-code-compact/modern.proc.js",
+      "base": "modern.js",
+      "config": "code-compact",
+      "bytes": 1435,
+      "sha256": "b52dcdf39e867fb053c301fd19a1bd8cb79eba67b1c772bee1905705fe3f84f7",
+      "seed": 42
+    },
+    {
+      "file": "modern-combined/modern.proc.js",
+      "base": "modern.js",
+      "config": "combined",
+      "bytes": 5781,
+      "sha256": "b7ff9e4297e4acb4385ac6bc09eb82c5dd686199de41d29e9f8f30952ff36576",
+      "seed": 42
+    },
+    {
+      "file": "modern-control-flow/modern.proc.js",
+      "base": "modern.js",
+      "config": "control-flow",
+      "bytes": 2065,
+      "sha256": "55e677eb0ed7f613476cd287c4a24a1ab87c90b747080e4907026898131fd43e",
+      "seed": 42
+    },
+    {
+      "file": "modern-dead-code/modern.proc.js",
+      "base": "modern.js",
+      "config": "dead-code",
+      "bytes": 2065,
+      "sha256": "55e677eb0ed7f613476cd287c4a24a1ab87c90b747080e4907026898131fd43e",
+      "seed": 42
+    },
+    {
+      "file": "modern-name-obfuscation/modern.proc.js",
+      "base": "modern.js",
+      "config": "name-obfuscation",
+      "bytes": 2232,
+      "sha256": "82b027387fd3d9f4996629a547b1138fc6c51f28c9bbbb6c96c0194faa48a93b",
+      "seed": 42
+    },
+    {
+      "file": "modern-self-defending/modern.proc.js",
+      "base": "modern.js",
+      "config": "self-defending",
+      "bytes": 3630,
+      "sha256": "927f5873c2d754187807874ac255f4c6291899b6113a925ccdb14f0116d680c7",
+      "seed": 42
+    },
+    {
+      "file": "modern-string-base64/modern.proc.js",
+      "base": "modern.js",
+      "config": "string-base64",
+      "bytes": 3561,
+      "sha256": "cd728ccd3de87bc36623d645def43234681376e98986f63f93ac22f51f0ff545",
+      "seed": 42
+    },
+    {
+      "file": "modern-string-obfuscation/modern.proc.js",
+      "base": "modern.js",
+      "config": "string-obfuscation",
+      "bytes": 2065,
+      "sha256": "55e677eb0ed7f613476cd287c4a24a1ab87c90b747080e4907026898131fd43e",
+      "seed": 42
+    },
+    {
+      "file": "opaque-code-compact/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "code-compact",
+      "bytes": 1187,
+      "sha256": "dbcc5da968e6fdd5fc3c42005219f64a2ee4792d00b953256d1e125fd562342d",
+      "seed": 42
+    },
+    {
+      "file": "opaque-combined/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "combined",
+      "bytes": 6977,
+      "sha256": "c18dc4b846248da871e328fe29ada2f5711114560f2ebb82a3ab1e8910e2873a",
+      "seed": 42
+    },
+    {
+      "file": "opaque-control-flow/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "control-flow",
+      "bytes": 2105,
+      "sha256": "a8026b04d3215857723391dc485f9b362f8976fe2e2e07c7678a1f952d20a5f2",
+      "seed": 42
+    },
+    {
+      "file": "opaque-dead-code/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "dead-code",
+      "bytes": 1675,
+      "sha256": "d9e04dd4e9530c4f58d9c383a44747f7f5435c57098a059a93a0147c6891a541",
+      "seed": 42
+    },
+    {
+      "file": "opaque-name-obfuscation/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "name-obfuscation",
+      "bytes": 1650,
+      "sha256": "dbe0ca9689b0782c9e98316ad3456c3452b85e765440a23872a21871d248b809",
+      "seed": 42
+    },
+    {
+      "file": "opaque-self-defending/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "self-defending",
+      "bytes": 3252,
+      "sha256": "2251c484f9ca6763e4d464f23dd1fa708f71b5460780342ef72125deebb79079",
+      "seed": 42
+    },
+    {
+      "file": "opaque-string-base64/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "string-base64",
+      "bytes": 3345,
+      "sha256": "a1301f73cc9e9a04ef5e4517c8e246e19a83b7601fb46e119761c8d6dacb8003",
+      "seed": 42
+    },
+    {
+      "file": "opaque-string-obfuscation/opaque.proc.js",
+      "base": "opaque.js",
+      "config": "string-obfuscation",
+      "bytes": 1584,
+      "sha256": "997688ebbef05e1f4ebe765ca85842915ecff6ec06efa1f88478845cfef69d24",
+      "seed": 42
+    },
+    {
+      "file": "regexp-code-compact/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "code-compact",
+      "bytes": 1175,
+      "sha256": "4457445d1797ce49520886ade9773ea4743b1c2b23c2f448969da17e86eb09fd",
+      "seed": 42
+    },
+    {
+      "file": "regexp-combined/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "combined",
+      "bytes": 5245,
+      "sha256": "72c7d6c28dc6cfeab1961608df78b16e88c3ba8a35b440d6cf896ff18279732a",
+      "seed": 42
+    },
+    {
+      "file": "regexp-control-flow/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "control-flow",
+      "bytes": 1567,
+      "sha256": "19045f59a35efe5a19f54ae1fbe811e6f8802832d5f86e07c630655a82f050a8",
+      "seed": 42
+    },
+    {
+      "file": "regexp-dead-code/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "dead-code",
+      "bytes": 1567,
+      "sha256": "19045f59a35efe5a19f54ae1fbe811e6f8802832d5f86e07c630655a82f050a8",
+      "seed": 42
+    },
+    {
+      "file": "regexp-name-obfuscation/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "name-obfuscation",
+      "bytes": 1712,
+      "sha256": "c42a320a2de70953a96fb6f28d37142efe94d6a0d0b1e080a96de847909a7138",
+      "seed": 42
+    },
+    {
+      "file": "regexp-self-defending/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "self-defending",
+      "bytes": 3005,
+      "sha256": "cae49bfd50facb29bf5d7e55614b48e81a7d063978893dfb4336165b94008f60",
+      "seed": 42
+    },
+    {
+      "file": "regexp-string-base64/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "string-base64",
+      "bytes": 3148,
+      "sha256": "e03842c1693b225bff0d330ac59c468a471b84303daf0d7f1500b9cf58a8bd65",
+      "seed": 42
+    },
+    {
+      "file": "regexp-string-obfuscation/regexp.proc.js",
+      "base": "regexp.js",
+      "config": "string-obfuscation",
+      "bytes": 1567,
+      "sha256": "19045f59a35efe5a19f54ae1fbe811e6f8802832d5f86e07c630655a82f050a8",
+      "seed": 42
+    },
+    {
+      "file": "reverse-code-compact/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "code-compact",
+      "bytes": 1133,
+      "sha256": "e4941ad23c1a33f0bcff520bb60fbade35d45afc1fa6184c5d6aabda388caa80",
+      "seed": 42
+    },
+    {
+      "file": "reverse-combined/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "combined",
+      "bytes": 5304,
+      "sha256": "9f8e9035792b5d8696505b513052f6492f92d14fc36ea9112f690bf03782c333",
+      "seed": 42
+    },
+    {
+      "file": "reverse-control-flow/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "control-flow",
+      "bytes": 1515,
+      "sha256": "5077182284718232e8bb7c7cf25125a8de64e3bf2f1238d423748167099dd7b5",
+      "seed": 42
+    },
+    {
+      "file": "reverse-dead-code/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "dead-code",
+      "bytes": 1515,
+      "sha256": "5077182284718232e8bb7c7cf25125a8de64e3bf2f1238d423748167099dd7b5",
+      "seed": 42
+    },
+    {
+      "file": "reverse-name-obfuscation/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "name-obfuscation",
+      "bytes": 1399,
+      "sha256": "152246b9c22b402c10b3a7f7179f2bf7c48b97bc2fba7fca19e480f78ddb7f0c",
+      "seed": 42
+    },
+    {
+      "file": "reverse-self-defending/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "self-defending",
+      "bytes": 3256,
+      "sha256": "2fab674a46449ee4a31136804acef841d942ce65750ea37efd17c9f7483cb967",
+      "seed": 42
+    },
+    {
+      "file": "reverse-string-base64/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "string-base64",
+      "bytes": 2997,
+      "sha256": "a10ad1b71825f347c407401ec3e444a64acc7dbc851cff7a086f0520dcabbab8",
+      "seed": 42
+    },
+    {
+      "file": "reverse-string-obfuscation/reverse.proc.js",
+      "base": "reverse.js",
+      "config": "string-obfuscation",
+      "bytes": 1515,
+      "sha256": "5077182284718232e8bb7c7cf25125a8de64e3bf2f1238d423748167099dd7b5",
+      "seed": 42
+    },
+    {
+      "file": "strings-code-compact/strings.proc.js",
+      "base": "strings.js",
+      "config": "code-compact",
+      "bytes": 1857,
+      "sha256": "cfa4c44cd27122fb7bb3a9c53e2b3f096d43d32c8c0c4291ac1a14ed25a5a729",
+      "seed": 42
+    },
+    {
+      "file": "strings-combined/strings.proc.js",
+      "base": "strings.js",
+      "config": "combined",
+      "bytes": 6925,
+      "sha256": "3e21bf79c98d93e027fb37e33957b3b296c1793f31a34666bdbcc7948fa6a8c9",
+      "seed": 42
+    },
+    {
+      "file": "strings-control-flow/strings.proc.js",
+      "base": "strings.js",
+      "config": "control-flow",
+      "bytes": 2716,
+      "sha256": "3e3f0702b0bcf50397f21f26d215c57c06c8169b3581f1e764f0afaa29b87221",
+      "seed": 42
+    },
+    {
+      "file": "strings-dead-code/strings.proc.js",
+      "base": "strings.js",
+      "config": "dead-code",
+      "bytes": 2493,
+      "sha256": "7b5ac6a2ce71dfafc31686c493f5507f636bc7f430683eb44e02d010c6bcbcb4",
+      "seed": 42
+    },
+    {
+      "file": "strings-name-obfuscation/strings.proc.js",
+      "base": "strings.js",
+      "config": "name-obfuscation",
+      "bytes": 2535,
+      "sha256": "0b896ac83ba8cce6d4ad058d5befae4abc09a92f7c1dba8e8a6ec031ada1d017",
+      "seed": 42
+    },
+    {
+      "file": "strings-self-defending/strings.proc.js",
+      "base": "strings.js",
+      "config": "self-defending",
+      "bytes": 3895,
+      "sha256": "d89271d216744dd5bbcf2439ffc6a0aab54b5214c5a084839ad28dcbeaffb841",
+      "seed": 42
+    },
+    {
+      "file": "strings-string-base64/strings.proc.js",
+      "base": "strings.js",
+      "config": "string-base64",
+      "bytes": 4437,
+      "sha256": "c40d9f2c0a6ae6c255f814a742c85558f4f0d1f9c3bbb22a1437349909c2c452",
+      "seed": 42
+    },
+    {
+      "file": "strings-string-obfuscation/strings.proc.js",
+      "base": "strings.js",
+      "config": "string-obfuscation",
+      "bytes": 2465,
+      "sha256": "906e71b3267f61221ecec07cb26495780cc3a9619e3421ce06711a1141f39f2c",
+      "seed": 42
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+id: prefer-ref-make-unsafe
+language: typescript
+severity: warning
+rule:
+  pattern: Effect.runSync(Ref.make($VALUE))
+fix: Ref.makeUnsafe($VALUE)
+message: "Use Ref.makeUnsafe for pure Ref allocation instead of running an Effect"
+note: |
+  `Ref.make` is an Effect that cannot fail. Creating a Ref inside a
+  synchronous constructor does not need a runtime at all; `Ref.makeUnsafe` is
+  the explicit escape hatch and keeps construction pure.
+
+  // ❌ Bad
+  const ref = Effect.runSync(Ref.make(0))
+
+  // ✅ Good
+  const ref = Ref.makeUnsafe(0)

@@ -1,0 +1,27 @@
+id: no-run-effect-in-gen
+language: typescript
+severity: error
+rule:
+  pattern: Effect.$RUNNER($$$ARGS)
+  # Only inside an Effect body; running at the program edge is fine.
+  inside:
+    any:
+      - pattern: Effect.gen(function* () { $$$BODY })
+      - pattern: Effect.fn($$$ARGS)($$$BODY)
+constraints:
+  RUNNER:
+    regex: ^run(Promise|Sync|Fork|PromiseExit|SyncExit)$
+message: "Don't run an Effect inside Effect.gen — yield* it instead"
+note: |
+  Running an Effect inside another Effect starts a nested runtime, hides the
+  dependency requirements, and breaks interruption and tracing.
+
+  // ❌ Bad
+  Effect.gen(function* () {
+    const result = Effect.runSync(work)
+  })
+
+  // ✅ Good
+  Effect.gen(function* () {
+    const result = yield* work
+  })

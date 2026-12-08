@@ -1,0 +1,259 @@
+syntax = "proto3";
+
+package ablework.domain.v1;
+
+// Scoped domain reconnaissance service (Subdomains, DNS, TLS/CT, RDAP, Web).
+service DomainService {
+  rpc DiscoverSubdomains(DiscoverSubdomainsRequest) returns (DiscoverSubdomainsResponse);
+  rpc ResolveDomain(ResolveDomainRequest) returns (DnsReport);
+  rpc InspectTls(InspectTlsRequest) returns (TlsReport);
+  rpc LookupRdap(LookupRdapRequest) returns (RdapReport);
+  rpc ProbeWeb(ProbeWebRequest) returns (WebProbeReport);
+  rpc RunRecon(RunReconRequest) returns (stream ReconEvent);
+}
+
+enum ReconMode {
+  RECON_MODE_UNSPECIFIED = 0;
+  RECON_MODE_PASSIVE_ONLY = 1;
+  RECON_MODE_DNS_ONLY = 2;
+  RECON_MODE_FULL = 3;
+}
+
+message Scope {
+  repeated string allow_exact = 1;
+  repeated string allow_suffixes = 2;
+  repeated string deny_hosts = 3;
+  bool allow_private_ips = 4;
+}
+
+message NetworkOptions {
+  repeated string dns_resolvers = 1;
+  optional string proxy_url = 2;
+  optional uint64 timeout_secs = 3;
+  optional uint32 max_concurrency = 4;
+  optional uint32 max_subdomains = 5;
+}
+
+message SubdomainOptions {
+  bool enable_ct = 1;
+  bool enable_dns_pivots = 2;
+  bool enable_tls_san_pivots = 3;
+  bool enable_permutations = 4;
+  repeated string wordlist = 5;
+  bool use_default_wordlist = 6;
+  bool filter_wildcards = 7;
+}
+
+message DiscoverSubdomainsRequest {
+  string apex = 1;
+  optional Scope scope = 2;
+  ReconMode mode = 3;
+  optional SubdomainOptions options = 4;
+  optional NetworkOptions network = 5;
+}
+
+message SubdomainCandidate {
+  string domain = 1;
+  repeated string sources = 2;
+}
+
+message DiscoverSubdomainsResponse {
+  repeated SubdomainCandidate candidates = 1;
+  repeated string warnings = 2;
+}
+
+message ResolveDomainRequest {
+  string domain = 1;
+  optional Scope scope = 2;
+  ReconMode mode = 3;
+  optional NetworkOptions network = 4;
+}
+
+message MxRecord {
+  uint32 preference = 1;
+  string exchange = 2;
+}
+
+message TxtSignal {
+  string provider = 1;
+  string kind = 2;
+  string raw = 3;
+}
+
+message DnsReport {
+  string domain = 1;
+  repeated string a = 2;
+  repeated string aaaa = 3;
+  repeated string cname = 4;
+  repeated string ns = 5;
+  repeated MxRecord mx = 6;
+  repeated string txt = 7;
+  repeated string caa = 8;
+  repeated string srv = 9;
+  bool dangling_cname = 10;
+  repeated TxtSignal txt_signals = 11;
+}
+
+message InspectTlsRequest {
+  string host = 1;
+  optional uint32 port = 2;
+  optional Scope scope = 3;
+  ReconMode mode = 4;
+  optional NetworkOptions network = 5;
+}
+
+message CertInfo {
+  string sha256 = 1;
+  optional string subject_cn = 2;
+  optional string subject_org = 3;
+  optional string issuer_cn = 4;
+  optional string issuer_org = 5;
+  string not_before = 6;
+  string not_after = 7;
+  repeated string sans = 8;
+  bool is_ca = 9;
+}
+
+message TlsReport {
+  string host = 1;
+  uint32 port = 2;
+  string ip = 3;
+  bool verified = 4;
+  repeated CertInfo chain = 5;
+}
+
+message LookupRdapRequest {
+  string query = 1;
+  optional Scope scope = 2;
+  optional NetworkOptions network = 3;
+}
+
+message RdapReport {
+  string query = 1;
+  string object_class = 2;
+  optional string handle = 3;
+  optional string name = 4;
+  optional string registrar = 5;
+  optional string organization = 6;
+  optional string country = 7;
+  optional string cidr = 8;
+  optional uint32 asn = 9;
+  repeated string status = 10;
+  repeated string nameservers = 11;
+  optional string registered_at = 12;
+  optional string expires_at = 13;
+}
+
+enum NoiseProfile {
+  NOISE_PROFILE_UNSPECIFIED = 0;
+  NOISE_PROFILE_OFF = 1;
+  NOISE_PROFILE_STEALTH = 2;
+  NOISE_PROFILE_NORMAL = 3;
+  NOISE_PROFILE_AGGRESSIVE = 4;
+}
+
+message WebProbeOptions {
+  repeated string schemes = 1;
+  bool harvest_js = 2;
+  uint32 max_scripts_per_site = 3;
+  uint64 max_script_bytes = 4;
+  NoiseProfile noise_profile = 5;
+  optional string assessment_tag = 6;
+  optional string vault_sandbox = 7;
+}
+
+message ProbeWebRequest {
+  string url = 1;
+  optional Scope scope = 2;
+  ReconMode mode = 3;
+  optional WebProbeOptions options = 4;
+  optional NetworkOptions network = 5;
+  bool index_to_graph = 6;
+}
+
+message BotCheckpoint {
+  string vendor = 1;
+  string reason = 2;
+}
+
+message HarvestedAsset {
+  string url = 1;
+  string vault_path = 2;
+  string digest = 3;
+  bool inline = 4;
+  uint64 size = 5;
+  optional string source_map_url = 6;
+}
+
+message WebProbeReport {
+  string url = 1;
+  string final_url = 2;
+  string host = 3;
+  string ip = 4;
+  uint32 status = 5;
+  optional string title = 6;
+  optional string server = 7;
+  optional string content_type = 8;
+  repeated string redirect_chain = 9;
+  map<string, string> security_headers = 10;
+  optional BotCheckpoint bot_checkpoint = 11;
+  repeated string scripts_found = 12;
+  repeated HarvestedAsset harvested = 13;
+  optional string vault_sandbox = 14;
+  optional uint64 vault_snapshot = 15;
+}
+
+message RunReconRequest {
+  repeated string seeds = 1;
+  optional Scope scope = 2;
+  ReconMode mode = 3;
+  optional SubdomainOptions subdomains = 4;
+  optional NetworkOptions network = 5;
+  bool run_dns = 6;
+  bool run_tls = 7;
+  repeated uint32 tls_ports = 8;
+  bool run_rdap = 9;
+  bool index_to_graph = 10;
+  bool run_web = 11;
+  optional WebProbeOptions web = 12;
+}
+
+message StageStarted {
+  string stage = 1;
+  string detail = 2;
+}
+
+message GraphUpdated {
+  uint64 revision = 1;
+  uint64 edges_upserted = 2;
+}
+
+message ReconWarning {
+  string stage = 1;
+  string message = 2;
+}
+
+message ReconSummary {
+  uint64 subdomains_found = 1;
+  uint64 dns_resolved = 2;
+  uint64 tls_inspected = 3;
+  uint64 rdap_fetched = 4;
+  uint64 facts_upserted = 5;
+  uint64 warnings = 6;
+  uint64 web_probed = 7;
+  uint64 scripts_harvested = 8;
+}
+
+message ReconEvent {
+  oneof event {
+    StageStarted stage_started = 1;
+    SubdomainCandidate subdomain_found = 2;
+    DnsReport dns_resolved = 3;
+    TlsReport tls_inspected = 4;
+    RdapReport rdap_fetched = 5;
+    GraphUpdated graph_updated = 6;
+    ReconWarning warning = 7;
+    ReconSummary completed = 8;
+    WebProbeReport web_probed = 9;
+  }
+}

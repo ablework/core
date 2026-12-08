@@ -1,0 +1,15 @@
+id: ts/no-ts-ignore
+language: TypeScript
+severity: error
+message: Avoid `@ts-ignore`, which silently hides all type errors. Use `@ts-expect-error` with an explanation.
+rule:
+  pattern: $COMMENT
+  kind: comment
+  regex: "(?m)^(?://+|/\\*+|\\s*\\*)\\s*@ts-ignore\\b"
+transform:
+  FIXED:
+    replace:
+      source: $COMMENT
+      replace: "(?m)(^(?://+|/\\*+|\\s*\\*)\\s*)@ts-ignore\\b"
+      by: "${1}@ts-expect-error"
+fix: $FIXED

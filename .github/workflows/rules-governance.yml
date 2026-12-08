@@ -1,0 +1,46 @@
+name: Rules Governance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  commits:
+    uses: drktgh/rules/.github/workflows/reusable-commits.yml@main
+
+  ast-grep:
+    uses: drktgh/rules/.github/workflows/reusable-ast-grep.yml@main
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    uses: drktgh/rules/.github/workflows/reusable-dependency-review.yml@main
+
+  slop-check:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: drktgh/rules/.github/workflows/reusable-slop-check.yml@main
+
+  pr-labeler:
+    if: github.event_name == 'pull_request' && github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: drktgh/rules/.github/workflows/reusable-pr-labeler.yml@main
+
+  stack-guard:
+    if: github.event_name == 'pull_request' && github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    uses: drktgh/rules/.github/workflows/reusable-stack-guard.yml@main

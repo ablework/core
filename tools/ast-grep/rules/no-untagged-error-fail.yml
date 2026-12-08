@@ -1,0 +1,23 @@
+id: no-untagged-error-fail
+language: typescript
+severity: error
+rule:
+  any:
+    - pattern: Effect.fail(new Error($$$ARGS))
+    - pattern: Effect.fail(new TypeError($$$ARGS))
+    - pattern: Effect.fail(new RangeError($$$ARGS))
+message: "Don't fail with a plain Error — use a Schema.TaggedError"
+note: |
+  Plain `Error` values carry no `_tag`, so callers cannot distinguish them
+  from unrelated failures. Define one tagged error per failure case and keep
+  the package error type a union of those cases.
+
+  // ❌ Bad
+  Effect.fail(new Error("timed out"))
+
+  // ✅ Good
+  class RequestTimeoutError extends Schema.TaggedError<RequestTimeoutError>()(
+    "RequestTimeoutError",
+    { millis: Schema.Number },
+  ) {}
+  Effect.fail(new RequestTimeoutError({ millis }))

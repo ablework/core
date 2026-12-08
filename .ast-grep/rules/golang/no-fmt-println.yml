@@ -1,0 +1,13 @@
+id: go/no-fmt-println
+language: Go
+severity: error
+ignores:
+  - "**/*_test.go"
+  - "**/cmd/**"
+message: Avoid `fmt.Print*` for logging. Use structured logging with `log/slog`.
+rule:
+  kind: call_expression
+  has:
+    field: function
+    kind: selector_expression
+    regex: ^fmt\.(Println|Printf|Print)$

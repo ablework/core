@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+set -eu
+
+if command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  added_lines=$(git diff --cached -U0 --diff-filter=ACMR --no-color --no-ext-diff --no-textconv 2>/dev/null \
+    | awk '
+      /^diff --git / || /^\+\+\+ / { in_hunk = 0; next }
+      /^@@ / { in_hunk = 1; next }
+      in_hunk && /^\+/ { print substr($0, 2) }
+    ' \
+    | grep -vF 'rules:allow-secret' || true)
+  if [ -n "$added_lines" ]; then
+    secret_pattern='(^|[^A-Za-z0-9_])((ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|(AKIA|ASIA)[0-9A-Z]{16}|sk-ant-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|[sr]k_live_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})([^A-Za-z0-9_]|$)|-----BEGIN ([A-Z0-9 ]+ )?PRIVATE KEY-----'
+    if printf '%s\n' "$added_lines" | grep -Eq "$secret_pattern"; then
+      echo "error: staged changes appear to contain a hardcoded credential or private key." >&2
+      echo "hint: remove the secret, load it from environment variables, or add 'rules:allow-secret' on that line for intentional test fixtures." >&2
+      exit 1
+    fi
+  fi
+fi
+
+if [ ! -f "sgconfig.yml" ]; then
+  exit 0
+fi
+
+AST_GREP_BIN=""
+if command -v ast-grep >/dev/null 2>&1; then
+  AST_GREP_BIN="ast-grep"
+elif command -v sg >/dev/null 2>&1 && sg --version 2>/dev/null | grep -q "ast-grep"; then
+  AST_GREP_BIN="sg"
+fi
+
+if [ -z "$AST_GREP_BIN" ]; then
+  if [ "${RULES_REQUIRE_AST_GREP:-0}" = "1" ]; then
+    echo "error: ast-grep is required by RULES_REQUIRE_AST_GREP=1. Install via: bun add -g @ast-grep/cli" >&2
+    exit 1
+  fi
+  echo "warning: ast-grep not found on PATH; skipping pre-commit AST scan (install: bun add -g @ast-grep/cli)" >&2
+  exit 0
+fi
+
+"$AST_GREP_BIN" scan --error

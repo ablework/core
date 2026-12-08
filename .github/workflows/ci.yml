@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ts:
+    if: hashFiles('package.json') != ''
+    uses: drktgh/rules/.github/workflows/reusable-ts.yml@main
+  go:
+    if: hashFiles('go.mod') != ''
+    uses: drktgh/rules/.github/workflows/reusable-go.yml@main
+  rust:
+    uses: drktgh/rules/.github/workflows/reusable-rust.yml@main

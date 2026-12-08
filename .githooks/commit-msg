@@ -1,0 +1,119 @@
+#!/usr/bin/env sh
+set -eu
+
+MSG_FILE="${1:-}"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  echo "error: commit-msg hook requires a commit message file path" >&2
+  exit 1
+fi
+
+SUBJECT_PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+$'
+TRAILER_PATTERN='^([A-Za-z][A-Za-z0-9-]*|BREAKING[- ]CHANGE): .+$'
+AI_COAUTHOR_PATTERN='^Co-authored-by:.*(^|[^A-Za-z0-9])(noreply@anthropic\.com|claude|copilot|cursor|chatgpt|openai|codex|gemini|antigravity|aider|devin|windsurf)([^A-Za-z0-9]|$)'
+
+validate_message() {
+  line_no=0
+  subject=""
+  expect_blank=0
+  in_code=0
+
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="$(printf '%s' "$line" | tr -d '\r')"
+
+    case "$line" in
+      "# ------------------------ >8 ------------------------"*)
+        break
+        ;;
+      \#*)
+        continue
+        ;;
+    esac
+
+    if [ "$line_no" -eq 0 ]; then
+      if [ -z "$line" ]; then
+        continue
+      fi
+      subject="$line"
+      line_no=1
+      case "$subject" in
+        "Merge "*|"Revert "*) return 0 ;;
+      esac
+      if ! printf '%s\n' "$subject" | grep -Eq "$SUBJECT_PATTERN"; then
+        cat >&2 <<EOF
+error: invalid commit message subject:
+  $subject
+
+Commit messages must follow Conventional Commits (max 72 chars):
+  <type>(<scope>): <imperative subject>
+
+Allowed types:
+  feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+EOF
+        return 1
+      fi
+      case "$subject" in
+        *.)
+          echo "error: commit subject must not end with a period: '$subject'" >&2
+          return 1
+          ;;
+      esac
+      if [ "${#subject}" -gt 72 ]; then
+        echo "error: commit subject exceeds 72 chars (${#subject} chars): '$subject'" >&2
+        return 1
+      fi
+      expect_blank=1
+      continue
+    fi
+
+    line_no=$((line_no + 1))
+
+    if [ "$expect_blank" -eq 1 ]; then
+      expect_blank=0
+      if [ -n "$line" ]; then
+        echo "error: commit body must be separated from subject by a blank line (found: '$line')" >&2
+        return 1
+      fi
+      continue
+    fi
+
+    case "$line" in
+      '```'*)
+        if [ "$in_code" -eq 0 ]; then
+          in_code=1
+        else
+          in_code=0
+        fi
+        continue
+        ;;
+    esac
+
+    if [ "$in_code" -eq 1 ] || [ -z "$line" ]; then
+      continue
+    fi
+
+    if printf '%s\n' "$line" | grep -Eq "$TRAILER_PATTERN"; then
+      if printf '%s\n' "$line" | grep -Eiq "$AI_COAUTHOR_PATTERN"; then
+        echo "error: do not use Co-authored-by for AI tools (it adds bots to GitHub Contributors); use 'Generated-by:' or 'Assisted-by:' instead" >&2
+        return 1
+      fi
+      continue
+    fi
+
+    case "$line" in
+      *"http://"*|*"https://"*) continue ;;
+      \|*|" "\|*|"  "\|*) continue ;;
+    esac
+
+    if [ "${#line}" -gt 72 ]; then
+      echo "error: commit body line exceeds 72 chars (${#line} chars): '$line'" >&2
+      return 1
+    fi
+  done
+
+  if [ -z "$subject" ]; then
+    echo "error: empty commit message" >&2
+    return 1
+  fi
+}
+
+validate_message < "$MSG_FILE"

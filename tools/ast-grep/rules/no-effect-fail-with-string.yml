@@ -1,0 +1,20 @@
+id: no-effect-fail-with-string
+language: typescript
+severity: error
+rule:
+  pattern: Effect.fail($MESSAGE)
+constraints:
+  MESSAGE:
+    any:
+      - kind: string
+      - kind: template_string
+message: "Effect.fail with a string erases the error type — use a tagged error"
+note: |
+  A string failure has no discriminator, so callers cannot recover from one
+  specific failure with `Effect.catchTag` without matching on message text.
+
+  // ❌ Bad
+  Effect.fail("not found")
+
+  // ✅ Good
+  Effect.fail(new NotFoundError({ id }))

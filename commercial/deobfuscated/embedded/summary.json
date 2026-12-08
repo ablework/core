@@ -1,0 +1,26 @@
+[
+  {
+    "index": 0,
+    "source_module": "modules/001_module_194031.js",
+    "encoding": "blob-worker",
+    "bytes_raw": 314,
+    "bytes_recovered": 506,
+    "path": "embedded/script_0.js"
+  },
+  {
+    "index": 1,
+    "source_module": "modules/001_module_194031.js",
+    "encoding": "blob-worker",
+    "bytes_raw": 920,
+    "bytes_recovered": 2850,
+    "path": "embedded/script_1.js"
+  },
+  {
+    "index": 2,
+    "source_module": "modules/001_module_194031.js",
+    "encoding": "blob-worker",
+    "bytes_raw": 1030,
+    "bytes_recovered": 2248,
+    "path": "embedded/script_2.js"
+  }
+]

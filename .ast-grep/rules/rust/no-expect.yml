@@ -1,0 +1,27 @@
+id: rust/no-expect
+language: Rust
+severity: error
+ignores:
+  - "**/tests/**"
+  - "**/*_test.rs"
+message: Avoid `.expect(...)` in non-test Rust code. Propagate errors with `?`, `.ok_or_else(...)`, or explicit pattern matching.
+rule:
+  pattern: $EXPR.expect($$$ARGS)
+  not:
+    inside:
+      stopBy: end
+      any:
+        - kind: mod_item
+          follows:
+            kind: attribute_item
+            regex: "cfg\\(test\\)"
+            stopBy:
+              not:
+                kind: attribute_item
+        - kind: function_item
+          follows:
+            kind: attribute_item
+            regex: "\\btest\\b"
+            stopBy:
+              not:
+                kind: attribute_item

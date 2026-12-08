@@ -1,0 +1,7 @@
+{
+  "compact": false,
+  "identifierNamesGenerator": "hexadecimal",
+  "renameGlobals": true,
+  "target": "node",
+  "seed": 42
+}

@@ -1,0 +1,20 @@
+{
+  "track": "T10 Obfuscated Bundles",
+  "cases": [
+    { "id": "t10-v-obf-dom-xss", "path": "obf.js", "kind": "vulnerable", "expectRules": ["geist/dom-xss"], "cwe": "CWE-79",
+      "code": "var _0x1 = ['\\x73\\x65\\x61\\x72\\x63\\x68', '\\x67\\x65\\x74\\x45\\x6c\\x65\\x6d\\x65\\x6e\\x74\\x42\\x79\\x49\\x64', '\\x6f\\x75\\x74']; const v = location[_0x1[0]]; document[_0x1[1]](_0x1[2]).innerHTML = v;" },
+    { "id": "t10-v-obf-postmessage", "path": "obf.js", "kind": "vulnerable", "expectRules": ["geist/postmessage-origin"], "cwe": "CWE-346",
+      "code": "var _0x2 = ['\\x6d\\x65\\x73\\x73\\x61\\x67\\x65', '\\x64\\x61\\x74\\x61', '\\x6c\\x6f\\x67']; window.addEventListener(_0x2[0], (e) => console[_0x2[2]](e[_0x2[1]]));" },
+    { "id": "t10-v-obf-open-redirect", "path": "obf.js", "kind": "vulnerable", "expectRules": ["geist/open-redirect"], "cwe": "CWE-601",
+      "code": "var _0x3 = ['\\x6e\\x65\\x78\\x74', '\\x61\\x73\\x73\\x69\\x67\\x6e', '\\x73\\x65\\x61\\x72\\x63\\x68']; const target = new URLSearchParams(location[_0x3[2]]).get(_0x3[0]); location[_0x3[1]](target);" },
+    { "id": "t10-v-obf-node-cmdi", "path": "obf.js", "kind": "vulnerable", "expectRules": ["geist/command-injection"], "cwe": "CWE-78",
+      "code": "import express from 'express'; import { exec } from 'node:child_process'; var _0x4 = ['\\x2f\\x72\\x75\\x6e', '\\x69\\x64', '\\x69\\x64\\x20']; const app = express(); app.get(_0x4[0], (req, res) => exec(_0x4[2] + req.query[_0x4[1]]));" },
+
+    { "id": "t10-s-obf-benign-math", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/dom-xss", "geist/code-injection", "geist/command-injection"], "cwe": "CWE-79",
+      "code": "var _0x5 = ['\\x68\\x65\\x6c\\x6c\\x6f', '\\x20', '\\x77\\x6f\\x72\\x6c\\x64']; console.log(_0x5[0] + _0x5[1] + _0x5[2]);" },
+    { "id": "t10-s-obf-dompurify", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/dom-xss"], "cwe": "CWE-79",
+      "code": "import DOMPurify from 'dompurify'; var _0x6 = ['\\x73\\x65\\x61\\x72\\x63\\x68', '\\x76\\x69\\x65\\x77', '\\x78']; const v = location[_0x6[0]]; document.getElementById(_0x6[1]).innerHTML = DOMPurify.sanitize(v);" },
+    { "id": "t10-s-obf-textcontent", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/dom-xss"], "cwe": "CWE-79",
+      "code": "var _0x7 = ['\\x73\\x65\\x61\\x72\\x63\\x68', '\\x76\\x69\\x65\\x77', '\\x79']; const v = location[_0x7[0]]; document.getElementById(_0x7[1]).textContent = v;" }
+  ]
+}

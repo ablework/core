@@ -1,0 +1,14 @@
+{
+  "compact": false,
+  "stringArray": true,
+  "stringArrayEncoding": ["base64"],
+  "stringArrayRotate": true,
+  "stringArrayShuffle": true,
+  "stringArrayIndexShift": true,
+  "stringArrayCallsTransform": true,
+  "stringArrayWrappersCount": 2,
+  "stringArrayWrappersChainedCalls": true,
+  "stringArrayThreshold": 0.75,
+  "target": "node",
+  "seed": 42
+}

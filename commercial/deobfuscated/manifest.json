@@ -1,0 +1,71 @@
+{
+  "schema": 2,
+  "input": "cv0.js",
+  "format": "bundle",
+  "entry": "modules/001_module_194031.js",
+  "totals": {
+    "modules": 1,
+    "strings": 0,
+    "constants": 71982,
+    "branches": 1669,
+    "calls": 5202,
+    "specialized": 8588,
+    "dispatchers": 5,
+    "scaffold": 0,
+    "objects": 654,
+    "accessors": 5283,
+    "inlined": 3727,
+    "unflattened": 2,
+    "dead": 3250,
+    "rotations": 0,
+    "issues": 0,
+    "unresolved": 0,
+    "bytes_in": 705665,
+    "bytes_out": 1182131
+  },
+  "modules": [
+    {
+      "id": "194031",
+      "slug": "module_194031",
+      "path": "modules/001_module_194031.js",
+      "entry": true,
+      "standalone": false,
+      "original": {
+        "start": 489,
+        "end": 706108
+      },
+      "bytes_in": 705665,
+      "bytes_out": 1182131,
+      "dependencies": [
+        "return",
+        "throw",
+        "zye88asu"
+      ],
+      "stats": {
+        "strings": 0,
+        "constants": 71982,
+        "branches": 1669,
+        "calls": 5202,
+        "specialized": 8588,
+        "dispatchers": 5,
+        "scaffold": 0,
+        "objects": 654,
+        "accessors": 5283,
+        "inlined": 3727,
+        "unflattened": 2,
+        "dead": 3250,
+        "antidebug": 2,
+        "wrappers": 0,
+        "rotation": false
+      },
+      "name": {
+        "value": "module_194031",
+        "confidence": "low",
+        "evidence": [
+          "fallback from module id \"194031\""
+        ]
+      },
+      "issues": []
+    }
+  ]
+}

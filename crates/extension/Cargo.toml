@@ -1,0 +1,18 @@
+[package]
+name = "extension"
+description = "Multi-source browser extension manager (Chrome, Firefox, Edge, Safari) with archive unpacking, deobfuscation, auditing, and version diffing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+prism = { workspace = true }
+ring = { workspace = true }
+rustls = { workspace = true }
+rustls-pemfile = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+unveil = { workspace = true }

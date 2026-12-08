@@ -1,0 +1,25 @@
+{
+  "name": "ablework-core-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "bun run src/runner.ts",
+    "bench:curated": "bun run src/runner.ts --suite curated",
+    "bench:families": "bun run src/runner.ts --suite families",
+    "bench:corpus": "bun run src/runner.ts --suite corpus",
+    "bench:catalog": "bun run src/runner.ts --suite catalog",
+    "bench:commercial": "bun run src/runner.ts --suite commercial",
+    "bench:wild": "bun run src/runner.ts --kind wild",
+    "bench:geist": "bun run suites/geist.ts",
+    "bench:cve": "bun run suites/cve.ts --self-test",
+    "bench:noise": "bun run suites/noise.ts",
+    "bench:semantic": "bun run suites/semantic.ts",
+    "bench:verifier": "bun run suites/verifier.ts",
+    "bench:all": "bun run suites/all.ts",
+    "bench:list": "bun run src/runner.ts --list",
+    "corpus:generate": "bun run scripts/generate-corpus.ts",
+    "check": "bun build --target=bun src/runner.ts src/diff-trace.ts suites/all.ts suites/verifier.ts suites/semantic.ts suites/geist.ts suites/cve.ts suites/noise.ts scripts/generate-corpus.ts --outdir out/_check && rm -rf out/_check",
+    "typecheck": "bunx tsc --noEmit"
+  }
+}

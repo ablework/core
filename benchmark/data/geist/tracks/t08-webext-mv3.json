@@ -1,0 +1,34 @@
+{
+  "track": "T08 WebExtensions MV2/MV3 (DoubleX / CoCo)",
+  "cases": [
+    { "id": "t08-v-ext-msg-tabs", "path": "bg.js", "kind": "vulnerable", "expectRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessageExternal.addListener((msg, sender) => { chrome.tabs.update({ url: msg.url }); });" },
+    { "id": "t08-v-ext-msg-execscript", "path": "bg.js", "kind": "vulnerable", "expectRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessageExternal.addListener((msg, sender) => { chrome.scripting.executeScript({ target: { tabId: 1 }, files: [msg.script] }); });" },
+    { "id": "t08-v-ext-msg-download", "path": "bg.js", "kind": "vulnerable", "expectRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "browser.runtime.onMessageExternal.addListener((msg) => { browser.downloads.download({ url: msg.url }); });" },
+    { "id": "t08-v-ext-msg-native", "path": "bg.js", "kind": "vulnerable", "expectRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessageExternal.addListener((msg) => { chrome.runtime.sendNativeMessage('com.host', msg.payload); });" },
+    { "id": "t08-v-mv3-confused-deputy", "kind": "vulnerable", "expectRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "files": {
+        "manifest.json": "{\"manifest_version\":3,\"name\":\"Deputy\",\"version\":\"1.0\",\"background\":{\"service_worker\":\"bg.js\"},\"content_scripts\":[{\"matches\":[\"https://*/*\"],\"js\":[\"content.js\"]}],\"permissions\":[\"tabs\"]}",
+        "content.js": "window.addEventListener('message', (e) => { chrome.runtime.sendMessage({ url: e.data.url }); });",
+        "bg.js": "chrome.runtime.onMessage.addListener((msg, sender) => { if (sender.id !== chrome.runtime.id) return; chrome.tabs.update({ url: msg.url }); });"
+      } },
+
+    { "id": "t08-s-sender-id-guard", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessageExternal.addListener((msg, sender) => { if (sender.id !== 'trusted-ext-id') return; chrome.tabs.update({ url: msg.url }); });" },
+    { "id": "t08-s-sender-origin-guard", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "const OK = ['https://app.example']; chrome.runtime.onMessageExternal.addListener((msg, sender) => { if (!OK.includes(sender.origin)) return; chrome.downloads.download({ url: msg.url }); });" },
+    { "id": "t08-s-sender-sanitizer", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessageExternal.addListener((msg) => { chrome.tabs.update({ url: isTrustedExtensionSender(msg.url) }); });" },
+    { "id": "t08-s-mv3-content-strict-origin", "kind": "safe", "forbidRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "files": {
+        "manifest.json": "{\"manifest_version\":3,\"name\":\"SafeExt\",\"version\":\"1.0\",\"background\":{\"service_worker\":\"bg.js\"},\"content_scripts\":[{\"matches\":[\"https://app.example/*\"],\"js\":[\"content.js\"]}],\"permissions\":[\"tabs\"]}",
+        "content.js": "window.addEventListener('message', (e) => { if (e.origin !== 'https://app.example') return; chrome.runtime.sendMessage({ url: e.data.url }); });",
+        "bg.js": "chrome.runtime.onMessage.addListener((msg, sender) => { if (sender.id !== chrome.runtime.id) return; chrome.tabs.update({ url: msg.url }); });"
+      } },
+    { "id": "t08-s-non-priv-listener", "path": "safe.js", "kind": "safe", "forbidRules": ["geist/ext-privilege-escalation"], "cwe": "CWE-284",
+      "code": "chrome.runtime.onMessage.addListener((msg, _sender, reply) => { reply({ pong: msg.id }); });" }
+  ]
+}

@@ -1,0 +1,24 @@
+id: rust/no-log-crate-use-tracing
+language: Rust
+severity: error
+message: Use `tracing::*` macros instead of `log::*` macros.
+rule:
+  kind: macro_invocation
+  all:
+    - has:
+        field: macro
+        kind: scoped_identifier
+        all:
+          - has:
+              field: path
+              kind: identifier
+              regex: ^log$
+          - has:
+              field: name
+              kind: identifier
+              pattern: $LEVEL
+              regex: ^(trace|debug|info|warn|error)$
+    - has:
+        kind: token_tree
+        pattern: $ARGS
+fix: tracing::$LEVEL!$ARGS

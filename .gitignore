@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# JavaScript / TypeScript
+node_modules/
+
+# Rust
+/target/
+**/*.rs.bk
+**/*.profraw
+
+# Analyzer & test output
+.analyzer/
+analyzer-baseline.json
+*.sarif
+.cache/
+/output/
+/tmp/
+/recovered/
+/samples/
+*.har
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local agent tooling
+.opencode/
+
+# Cloned external reference repos
+/super/

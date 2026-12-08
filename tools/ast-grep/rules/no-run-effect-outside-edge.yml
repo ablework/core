@@ -1,0 +1,17 @@
+id: no-run-effect-outside-edge
+language: typescript
+severity: warning
+rule:
+  any:
+    - pattern: Effect.runSync($$$ARGS)
+    - pattern: Effect.runPromise($$$ARGS)
+    - pattern: Effect.runPromiseExit($$$ARGS)
+    - pattern: Effect.runFork($$$ARGS)
+message: "Run Effects only at the program edge — return the Effect instead"
+note: |
+  Running an Effect inside a library starts a runtime early and discards the
+  dependency requirements the caller needs to provide. Compose with
+  `Effect.gen` or `Effect.flatMap` and run once at the edge.
+
+  Two boundaries are intentional here: the Node request callback in the server
+  and the example runner. Each carries a justified suppression.

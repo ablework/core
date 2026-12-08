@@ -1,0 +1,174 @@
+syntax = "proto3";
+
+package ablework.graph.v1;
+
+// Domain-agnostic property graph linking entities, relations, and provenance.
+service GraphService {
+  rpc UpsertFacts(UpsertFactsRequest) returns (UpsertFactsResponse);
+  rpc GetEntity(GetEntityRequest) returns (Entity);
+  rpc ListEntities(ListEntitiesRequest) returns (ListEntitiesResponse);
+  rpc GetNeighbors(GetNeighborsRequest) returns (GetNeighborsResponse);
+  rpc Traverse(TraverseRequest) returns (Subgraph);
+  rpc QueryEntities(QueryEntitiesRequest) returns (QueryEntitiesResponse);
+  rpc GetStats(GetStatsRequest) returns (GraphStats);
+  rpc DeleteEntity(DeleteEntityRequest) returns (DeleteEntityResponse);
+}
+
+enum Confidence {
+  CONFIDENCE_UNSPECIFIED = 0;
+  CONFIDENCE_LOW = 1;
+  CONFIDENCE_MEDIUM = 2;
+  CONFIDENCE_HIGH = 3;
+}
+
+enum Direction {
+  DIRECTION_UNSPECIFIED = 0;
+  DIRECTION_OUTGOING = 1;
+  DIRECTION_INCOMING = 2;
+  DIRECTION_BOTH = 3;
+}
+
+message Entity {
+  string id = 1;
+  string kind = 2;
+  string label = 3;
+  map<string, string> properties = 4;
+  uint64 first_rev = 5;
+  uint64 last_rev = 6;
+}
+
+message EntityInput {
+  string id = 1;
+  string kind = 2;
+  string label = 3;
+  map<string, string> properties = 4;
+}
+
+message Evidence {
+  string id = 1;
+  string source = 2;
+  string analyzer = 3;
+  Confidence confidence = 4;
+  string detail = 5;
+  map<string, string> attributes = 6;
+  uint64 rev = 7;
+}
+
+message EvidenceInput {
+  string source = 1;
+  string analyzer = 2;
+  Confidence confidence = 3;
+  string detail = 4;
+  map<string, string> attributes = 5;
+}
+
+message Edge {
+  string from = 1;
+  string relation = 2;
+  string to = 3;
+  map<string, string> properties = 4;
+  uint64 first_rev = 5;
+  uint64 last_rev = 6;
+  repeated Evidence evidence = 7;
+}
+
+message EdgeInput {
+  string from = 1;
+  string relation = 2;
+  string to = 3;
+  map<string, string> properties = 4;
+  repeated EvidenceInput evidence = 5;
+}
+
+message UpsertFactsRequest {
+  repeated EntityInput entities = 1;
+  repeated EdgeInput edges = 2;
+}
+
+message UpsertFactsResponse {
+  uint64 revision = 1;
+  uint64 entities_upserted = 2;
+  uint64 edges_upserted = 3;
+  uint64 evidence_added = 4;
+}
+
+message GetEntityRequest {
+  string id = 1;
+}
+
+message ListEntitiesRequest {
+  optional string kind = 1;
+  optional string label_contains = 2;
+  optional string property_key = 3;
+  optional string property_value = 4;
+  uint32 limit = 5;
+}
+
+message ListEntitiesResponse {
+  repeated Entity entities = 1;
+}
+
+message GetNeighborsRequest {
+  string entity = 1;
+  Direction direction = 2;
+  repeated string relations = 3;
+  bool include_evidence = 4;
+  uint32 limit = 5;
+}
+
+message Neighbor {
+  Edge edge = 1;
+  Entity peer = 2;
+  Direction direction = 3;
+}
+
+message GetNeighborsResponse {
+  repeated Neighbor neighbors = 1;
+}
+
+message TraverseRequest {
+  string start = 1;
+  Direction direction = 2;
+  repeated string relations = 3;
+  uint32 max_depth = 4;
+  uint32 max_nodes = 5;
+}
+
+message Subgraph {
+  repeated Entity entities = 1;
+  repeated Edge edges = 2;
+}
+
+message FactPredicate {
+  Direction direction = 1;
+  string relation = 2;
+  optional string peer_id = 3;
+  optional string peer_kind = 4;
+}
+
+message QueryEntitiesRequest {
+  optional string kind = 1;
+  repeated FactPredicate predicates = 2;
+  uint32 limit = 3;
+}
+
+message QueryEntitiesResponse {
+  repeated Entity entities = 1;
+}
+
+message GetStatsRequest {}
+
+message GraphStats {
+  uint64 revision = 1;
+  map<string, uint64> entities_by_kind = 2;
+  map<string, uint64> edges_by_relation = 3;
+  uint64 evidence_count = 4;
+}
+
+message DeleteEntityRequest {
+  string id = 1;
+}
+
+message DeleteEntityResponse {
+  bool deleted = 1;
+}

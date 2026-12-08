@@ -1,0 +1,4 @@
+[build]
+# Keep peak RAM well below the 5.8 GiB WSL limit while staying faster than -j 1.
+# Machine-specific linker (mold/lld) and compiler cache (sccache) live in ~/.cargo/config.toml.
+jobs = 2

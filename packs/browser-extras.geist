@@ -1,0 +1,49 @@
+; Starter browser security rulepack using Lisp S-expression syntax (`.geist`).
+; Run inline self-tests:
+;   analyzer geist test-pack packs/browser-extras.geist
+; Scan a target with this pack:
+;   analyzer geist <target> --pack packs/browser-extras.geist
+
+(pack "browser-extras"
+  :description "High-signal browser checks: wildcard postMessage targetOrigin plus custom template sink/sanitizer."
+  :runtime browser
+
+  (source "window.__INITIAL_STATE__" :label "Hydrated SSR bootstrap state")
+  (sanitizer "CustomSanitizer.clean" :cleans (dom-xss))
+
+  (rule "custom/postmessage-wildcard-target"
+    :title "postMessage Sends Payload to Wildcard TargetOrigin"
+    :severity medium
+    :class post-message-origin
+    :cwe "CWE-345"
+    :vrt "Cross-Site Messaging > Wildcard Target Origin"
+    :h1 "Insufficient Verification of Data Authenticity"
+    :remediation "Specify the exact expected recipient origin instead of '*' when calling postMessage."
+    :when (and (call "*.postMessage") (arg-literal 1 "*"))
+    :message "window/frame postMessage uses wildcard targetOrigin '*'")
+
+  (rule "custom/template-raw-sink"
+    :title "Untrusted Data Passed to Raw Template Sink"
+    :severity high
+    :class dom-xss
+    :cwe "CWE-79"
+    :vrt "Cross-Site Scripting (XSS) > DOM-Based"
+    :when (and (call "Template.renderRaw") (tainted-arg 0 :class dom-xss))
+    :message "Untrusted input flows into Template.renderRaw without CustomSanitizer.clean")
+
+  (test "flags wildcard postMessage"
+    :code "window.parent.postMessage({ token: session }, '*');"
+    :expect ("custom/postmessage-wildcard-target"))
+
+  (test "ignores pinned targetOrigin postMessage"
+    :code "window.parent.postMessage({ ok: true }, 'https://app.example');"
+    :forbid ("custom/postmessage-wildcard-target"))
+
+  (test "flags custom source flowing into Template.renderRaw"
+    :code "const banner = window.__INITIAL_STATE__.banner;\nTemplate.renderRaw(banner);"
+    :expect ("custom/template-raw-sink"))
+
+  (test "suppresses CustomSanitizer.clean"
+    :code "Template.renderRaw(CustomSanitizer.clean(window.__INITIAL_STATE__.banner));"
+    :forbid ("custom/template-raw-sink"))
+)

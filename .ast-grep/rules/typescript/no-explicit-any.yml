@@ -1,0 +1,7 @@
+id: ts/no-explicit-any
+language: TypeScript
+severity: error
+message: Avoid explicit `any`. Use `unknown` with narrowing, schema validation, or generics.
+rule:
+  kind: predefined_type
+  regex: ^any$
